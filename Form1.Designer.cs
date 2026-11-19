@@ -25,21 +25,25 @@
 		private void InitializeComponent() {
 			components = new System.ComponentModel.Container();
 			System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(newFile));
-			comboBox1 = new ComboBox();
+			fileNameComboBox = new ComboBox();
 			notifyIcon1 = new NotifyIcon(components);
 			label1 = new Label();
 			okButton = new Button();
 			cancelButton = new Button();
 			SuspendLayout();
 			// 
-			// comboBox1
+			// fileNameComboBox
 			// 
-			comboBox1.FormattingEnabled = true;
-			resources.ApplyResources(comboBox1, "comboBox1");
-			comboBox1.Name = "comboBox1";
+			fileNameComboBox.DisplayMember = "s";
+			fileNameComboBox.FormattingEnabled = true;
+			resources.ApplyResources(fileNameComboBox, "fileNameComboBox");
+			fileNameComboBox.Name = "fileNameComboBox";
+			fileNameComboBox.SelectedIndexChanged += comboBox1_SelectedIndexChanged;
+			fileNameComboBox.TextChanged += fileNameComboBox_TextChanged;
 			// 
 			// notifyIcon1
 			// 
+			notifyIcon1.BalloonTipIcon = ToolTipIcon.Error;
 			resources.ApplyResources(notifyIcon1, "notifyIcon1");
 			// 
 			// label1
@@ -52,12 +56,14 @@
 			resources.ApplyResources(okButton, "okButton");
 			okButton.Name = "okButton";
 			okButton.UseVisualStyleBackColor = true;
+			okButton.Click += okButton_Click;
 			// 
 			// cancelButton
 			// 
 			resources.ApplyResources(cancelButton, "cancelButton");
 			cancelButton.Name = "cancelButton";
 			cancelButton.UseVisualStyleBackColor = true;
+			cancelButton.Click += cancelButton_Click;
 			// 
 			// newFile
 			// 
@@ -68,7 +74,7 @@
 			Controls.Add(cancelButton);
 			Controls.Add(okButton);
 			Controls.Add(label1);
-			Controls.Add(comboBox1);
+			Controls.Add(fileNameComboBox);
 			FormBorderStyle = FormBorderStyle.FixedDialog;
 			HelpButton = true;
 			MaximizeBox = false;
@@ -83,7 +89,7 @@
 
 		#endregion
 
-		private ComboBox comboBox1;
+		private ComboBox fileNameComboBox;
 		private NotifyIcon notifyIcon1;
 		private Label label1;
 		private Button okButton;
