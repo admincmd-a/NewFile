@@ -20,6 +20,8 @@ namespace NewFile__ {
 			Application.SetColorMode(SystemColorMode.System);
 			if (args.Length > 0) {
 				Application.Run(new newFile());
+			} else {
+				//Application.Run(new configWindow());
 			}
 			
 		}

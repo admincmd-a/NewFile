@@ -3,6 +3,9 @@
     "NewFile++": {
       "commandName": "Project",
       "commandLineArgs": "D:\\"
+    },
+    "配置文件 1": {
+      "commandName": "Project"
     }
   }
 }

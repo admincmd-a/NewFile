@@ -5,7 +5,7 @@ using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace NewFile__ {
 
-	internal enum newFileShllNew { 
+	internal enum newFileShellNew { 
 		// 创建文件需要调用命令
 		Command,
 		// 创建空文件
@@ -23,7 +23,7 @@ namespace NewFile__ {
 		/// 读取注册表中的历史记录
 		/// </summary>
 
-		const string historyPath = @"Software\xyz.admincmd.newfile";
+		const string programPath = @"Software\xyz.admincmd.newfile";
 		const string historyKey = "NewFileHistory";
 		const char historyValueSplitChar = '\u007C'; // U+007C 竖线 "|" ，选择为非法文件名字符防止用户命名受干扰
 
@@ -31,10 +31,9 @@ namespace NewFile__ {
 		char[] invalidChars = Path.GetInvalidFileNameChars(); // 取到非法字符
 
 		void SetRegistryHistory(string[] history) {
-			using RegistryKey key = Registry.CurrentUser.CreateSubKey(historyPath);
+			using RegistryKey key = Registry.CurrentUser.CreateSubKey(programPath);
 			if (key != null) {
 				try {
-					string value = string.Join(historyValueSplitChar.ToString(), history);
 					key.SetValue(historyKey, string.Join(historyValueSplitChar.ToString(), history));
 				} catch (Exception error) {
 					showError("Write Register Error", "Unknown" + error.ToString());
@@ -43,7 +42,7 @@ namespace NewFile__ {
 		}
 
 		string[] GetRegistryHistory() {
-			using RegistryKey? key = Registry.CurrentUser.OpenSubKey(historyPath);
+			using RegistryKey? key = Registry.CurrentUser.OpenSubKey(programPath);
 			if (key != null) {
 				try {
 					string? value = key.GetValue(historyKey) as string;
@@ -99,9 +98,9 @@ namespace NewFile__ {
 
 		private void okButton_Click(object sender, EventArgs e) {
 			try {
-				// 输入中的 \ 视为目录分隔符，统一改为 / 以便创建多级目录
-				string targetName = fileNameComboBox.Text.Replace('/', '\\');
-				string inputPath = Path.Combine(path, targetName);
+				// 输入中的 \ 视为目录分隔符，统一改为 / 以便创建多级目录           删掉前导斜杠，防止奇葩行为
+				string targetName = fileNameComboBox.Text.Replace('/', '\\').TrimStart('\\');
+				string inputPath = Path.GetFullPath(Path.Combine(path, targetName));
 
 				if (!checkInvalidChars(targetName)) {
 					_ = TaskDialog.ShowDialog(
@@ -131,6 +130,7 @@ namespace NewFile__ {
 				// 如果找不到文件名，那么就只创建目录
 				if (string.IsNullOrWhiteSpace(fileName)) {
 					this.Close();
+					return;
 				}
 
 				// 扩展名项不存在时视作 NullFile
@@ -139,27 +139,35 @@ namespace NewFile__ {
 					: Registry.ClassesRoot.OpenSubKey(extensionName + @"\ShellNew");
 
 				// 按 NullFile -> Command -> FileName -> Data 的优先级确定创建方式
-				newFileShllNew shellNew = GetShellNewKind(shellNewKey);
+				newFileShellNew shellNew = GetShellNewKind(shellNewKey);
 				switch (shellNew) {
-					case newFileShllNew.NullFile:
-					case newFileShllNew.Null:
+					case newFileShellNew.NullFile:
+					case newFileShellNew.Null:
 						// 没有 ShellNew、没有匹配的键对或没有扩展名项，都创建空文件
 						using (File.Create(inputPath)) { }
 						break;
-					case newFileShllNew.Command:
+					case newFileShellNew.Command:
 						RunShellNewCommand(shellNewKey!, inputPath);
 						break;
-					case newFileShllNew.FileName:
+					case newFileShellNew.FileName:
 						CopyShellNewFile(shellNewKey!, inputPath);
 						break;
-					case newFileShllNew.Data:
+					case newFileShellNew.Data:
 						WriteShellNewData(shellNewKey!, inputPath);
 						break;
 				}
 
 				this.Close();
 			} catch (Exception error) {
-				showError("Create File Error", error.Message);
+				_ = TaskDialog.ShowDialog(
+						new Form(),
+						new TaskDialogPage() {
+							Caption = "NewFile++",
+							Heading = "Create File Error",
+							Text = error.Message,
+							Icon = TaskDialogIcon.Error,
+						}
+					);
 			}
 		}
 
@@ -188,28 +196,28 @@ namespace NewFile__ {
 
 		/// <summary>
 		/// 在 ShellNew 项中按优先级查找创建文件的方式。
-		/// 未找到（包括没有 ShellNew 项等各种稀奇古怪的问题）时返回 <see cref="newFileShllNew.Null"/>。
+		/// 未找到（包括没有 ShellNew 项等各种稀奇古怪的问题）时返回 <see cref="newFileShellNew.Null"/>。
 		/// AIGC
 		/// </summary>
-		private static newFileShllNew GetShellNewKind(RegistryKey? shellNewKey) {
-			if (shellNewKey == null) return newFileShllNew.Null;
+		private static newFileShellNew GetShellNewKind(RegistryKey? shellNewKey) {
+			if (shellNewKey == null) return newFileShellNew.Null;
 
 			string[] valueNames;
 			try {
 				valueNames = shellNewKey.GetValueNames();
 			} catch (Exception) {
-				return newFileShllNew.Null;
+				return newFileShellNew.Null;
 			}
 
 			bool HasValue(string name) =>
 				valueNames.Any(valueName => string.Equals(valueName, name, StringComparison.OrdinalIgnoreCase));
 
-			if (HasValue("NullFile")) return newFileShllNew.NullFile;
-			if (HasValue("Command")) return newFileShllNew.Command;
-			if (HasValue("FileName")) return newFileShllNew.FileName;
-			if (HasValue("Data")) return newFileShllNew.Data;
+			if (HasValue("NullFile")) return newFileShellNew.NullFile;
+			if (HasValue("Command")) return newFileShellNew.Command;
+			if (HasValue("FileName")) return newFileShellNew.FileName;
+			if (HasValue("Data")) return newFileShellNew.Data;
 
-			return newFileShllNew.Null;
+			return newFileShellNew.Null;
 		}
 
 		/// <summary>

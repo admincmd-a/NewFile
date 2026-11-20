@@ -6,6 +6,9 @@
     <RootNamespace>NewFile__</RootNamespace>
     <Nullable>enable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
+    <IgnoreMarkOfTheWebOnResources>true</IgnoreMarkOfTheWebOnResources>
+    <GenerateResourceUsePreserializedResources>true</GenerateResourceUsePreserializedResources>
+    <GenerateResourceNeverLockTypeAssemblies>true</GenerateResourceNeverLockTypeAssemblies>
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
