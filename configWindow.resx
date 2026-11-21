@@ -117,7 +117,89 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <assembly alias="mscorlib" name="mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="main_useNoTextStyle.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <data name="main_useNoTextStyle.Location" type="System.Drawing.Point, System.Drawing">
+    <value>16, 37</value>
+  </data>
+  <data name="main_useNoTextStyle.Size" type="System.Drawing.Size, System.Drawing">
+    <value>130, 21</value>
+  </data>
+  <data name="main_useNoTextStyle.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
+  <data name="main_useNoTextStyle.Text" xml:space="preserve">
+    <value>Use No Text Style</value>
+  </data>
+  <data name="&gt;&gt;main_useNoTextStyle.Name" xml:space="preserve">
+    <value>main_useNoTextStyle</value>
+  </data>
+  <data name="&gt;&gt;main_useNoTextStyle.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;main_useNoTextStyle.Parent" xml:space="preserve">
+    <value>MainWindowTabPage</value>
+  </data>
+  <data name="&gt;&gt;main_useNoTextStyle.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="main_LoseClose.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="main_LoseClose.Location" type="System.Drawing.Point, System.Drawing">
+    <value>16, 64</value>
+  </data>
+  <data name="main_LoseClose.Size" type="System.Drawing.Size, System.Drawing">
+    <value>254, 21</value>
+  </data>
+  <data name="main_LoseClose.TabIndex" type="System.Int32, mscorlib">
+    <value>2</value>
+  </data>
+  <data name="main_LoseClose.Text" xml:space="preserve">
+    <value>Close the window when you lose focus.</value>
+  </data>
+  <data name="&gt;&gt;main_LoseClose.Name" xml:space="preserve">
+    <value>main_LoseClose</value>
+  </data>
+  <data name="&gt;&gt;main_LoseClose.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;main_LoseClose.Parent" xml:space="preserve">
+    <value>MainWindowTabPage</value>
+  </data>
+  <data name="&gt;&gt;main_LoseClose.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="useNoButtonStyle.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="useNoButtonStyle.Location" type="System.Drawing.Point, System.Drawing">
+    <value>16, 10</value>
+  </data>
+  <data name="useNoButtonStyle.Size" type="System.Drawing.Size, System.Drawing">
+    <value>144, 21</value>
+  </data>
+  <data name="useNoButtonStyle.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="useNoButtonStyle.Text" xml:space="preserve">
+    <value>Use No Button Style</value>
+  </data>
+  <data name="&gt;&gt;useNoButtonStyle.Name" xml:space="preserve">
+    <value>useNoButtonStyle</value>
+  </data>
+  <data name="&gt;&gt;useNoButtonStyle.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;useNoButtonStyle.Parent" xml:space="preserve">
+    <value>MainWindowTabPage</value>
+  </data>
+  <data name="&gt;&gt;useNoButtonStyle.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
   <data name="MainWindowTabPage.Location" type="System.Drawing.Point, System.Drawing">
     <value>4, 26</value>
   </data>
@@ -128,7 +210,6 @@
   <data name="MainWindowTabPage.Size" type="System.Drawing.Size, System.Drawing">
     <value>768, 367</value>
   </data>
-  <assembly alias="mscorlib" name="mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
   <data name="MainWindowTabPage.TabIndex" type="System.Int32, mscorlib">
     <value>0</value>
   </data>
@@ -176,7 +257,7 @@ Modifying them may require starting with administrator privileges.</value>
     <value>0</value>
   </data>
   <data name="menu_dirBack_regisrty.Location" type="System.Drawing.Point, System.Drawing">
-    <value>575, 255</value>
+    <value>575, 258</value>
   </data>
   <data name="menu_dirBack_regisrty.Size" type="System.Drawing.Size, System.Drawing">
     <value>170, 23</value>
@@ -194,7 +275,7 @@ Modifying them may require starting with administrator privileges.</value>
     <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;menu_dirBack_regisrty.Parent" xml:space="preserve">
-    <value>menu_dir_background</value>
+    <value>menu_dirBackground</value>
   </data>
   <data name="&gt;&gt;menu_dirBack_regisrty.ZOrder" xml:space="preserve">
     <value>0</value>
@@ -221,7 +302,7 @@ Modifying them may require starting with administrator privileges.</value>
     <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;menu_dirBack_enable.Parent" xml:space="preserve">
-    <value>menu_dir_background</value>
+    <value>menu_dirBackground</value>
   </data>
   <data name="&gt;&gt;menu_dirBack_enable.ZOrder" xml:space="preserve">
     <value>1</value>
@@ -308,7 +389,7 @@ Note: The bottom menu item may be in "New..." under the menu.
     <value>System.Windows.Forms.GroupBox, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;menu_dirBack_place.Parent" xml:space="preserve">
-    <value>menu_dir_background</value>
+    <value>menu_dirBackground</value>
   </data>
   <data name="&gt;&gt;menu_dirBack_place.ZOrder" xml:space="preserve">
     <value>2</value>
@@ -462,30 +543,30 @@ by default, the menu does not have an icon, click Select to set an icon.</value>
     <value>System.Windows.Forms.GroupBox, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;menu_dirBack_group.Parent" xml:space="preserve">
-    <value>menu_dir_background</value>
+    <value>menu_dirBackground</value>
   </data>
   <data name="&gt;&gt;menu_dirBack_group.ZOrder" xml:space="preserve">
     <value>3</value>
   </data>
-  <data name="textBox1.Location" type="System.Drawing.Point, System.Drawing">
+  <data name="menu_dirBack_text.Location" type="System.Drawing.Point, System.Drawing">
     <value>59, 35</value>
   </data>
-  <data name="textBox1.Size" type="System.Drawing.Size, System.Drawing">
+  <data name="menu_dirBack_text.Size" type="System.Drawing.Size, System.Drawing">
     <value>686, 23</value>
   </data>
-  <data name="textBox1.TabIndex" type="System.Int32, mscorlib">
+  <data name="menu_dirBack_text.TabIndex" type="System.Int32, mscorlib">
     <value>2</value>
   </data>
-  <data name="&gt;&gt;textBox1.Name" xml:space="preserve">
-    <value>textBox1</value>
+  <data name="&gt;&gt;menu_dirBack_text.Name" xml:space="preserve">
+    <value>menu_dirBack_text</value>
   </data>
-  <data name="&gt;&gt;textBox1.Type" xml:space="preserve">
+  <data name="&gt;&gt;menu_dirBack_text.Type" xml:space="preserve">
     <value>System.Windows.Forms.TextBox, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="&gt;&gt;textBox1.Parent" xml:space="preserve">
-    <value>menu_dir_background</value>
+  <data name="&gt;&gt;menu_dirBack_text.Parent" xml:space="preserve">
+    <value>menu_dirBackground</value>
   </data>
-  <data name="&gt;&gt;textBox1.ZOrder" xml:space="preserve">
+  <data name="&gt;&gt;menu_dirBack_text.ZOrder" xml:space="preserve">
     <value>4</value>
   </data>
   <data name="label3.AutoSize" type="System.Boolean, mscorlib">
@@ -510,36 +591,36 @@ by default, the menu does not have an icon, click Select to set an icon.</value>
     <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;label3.Parent" xml:space="preserve">
-    <value>menu_dir_background</value>
+    <value>menu_dirBackground</value>
   </data>
   <data name="&gt;&gt;label3.ZOrder" xml:space="preserve">
     <value>5</value>
   </data>
-  <data name="menu_dir_background.Location" type="System.Drawing.Point, System.Drawing">
+  <data name="menu_dirBackground.Location" type="System.Drawing.Point, System.Drawing">
     <value>4, 26</value>
   </data>
-  <data name="menu_dir_background.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
+  <data name="menu_dirBackground.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>3, 3, 3, 3</value>
   </data>
-  <data name="menu_dir_background.Size" type="System.Drawing.Size, System.Drawing">
+  <data name="menu_dirBackground.Size" type="System.Drawing.Size, System.Drawing">
     <value>751, 284</value>
   </data>
-  <data name="menu_dir_background.TabIndex" type="System.Int32, mscorlib">
+  <data name="menu_dirBackground.TabIndex" type="System.Int32, mscorlib">
     <value>0</value>
   </data>
-  <data name="menu_dir_background.Text" xml:space="preserve">
+  <data name="menu_dirBackground.Text" xml:space="preserve">
     <value>Dir Background</value>
   </data>
-  <data name="&gt;&gt;menu_dir_background.Name" xml:space="preserve">
-    <value>menu_dir_background</value>
+  <data name="&gt;&gt;menu_dirBackground.Name" xml:space="preserve">
+    <value>menu_dirBackground</value>
   </data>
-  <data name="&gt;&gt;menu_dir_background.Type" xml:space="preserve">
+  <data name="&gt;&gt;menu_dirBackground.Type" xml:space="preserve">
     <value>System.Windows.Forms.TabPage, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="&gt;&gt;menu_dir_background.Parent" xml:space="preserve">
+  <data name="&gt;&gt;menu_dirBackground.Parent" xml:space="preserve">
     <value>menu_tabControl</value>
   </data>
-  <data name="&gt;&gt;menu_dir_background.ZOrder" xml:space="preserve">
+  <data name="&gt;&gt;menu_dirBackground.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
   <data name="menu_add_openRegTypeName.Location" type="System.Drawing.Point, System.Drawing">
@@ -1043,6 +1124,180 @@ by default, the menu does not have an icon, click Select to set an icon.
   <data name="&gt;&gt;menuTabPage.ZOrder" xml:space="preserve">
     <value>1</value>
   </data>
+  <data name="numericUpDown1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>612, 18</value>
+  </data>
+  <data name="numericUpDown1.Size" type="System.Drawing.Size, System.Drawing">
+    <value>150, 23</value>
+  </data>
+  <data name="numericUpDown1.TabIndex" type="System.Int32, mscorlib">
+    <value>6</value>
+  </data>
+  <data name="&gt;&gt;numericUpDown1.Name" xml:space="preserve">
+    <value>numericUpDown1</value>
+  </data>
+  <data name="&gt;&gt;numericUpDown1.Type" xml:space="preserve">
+    <value>System.Windows.Forms.NumericUpDown, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;numericUpDown1.Parent" xml:space="preserve">
+    <value>HistoryTabPage</value>
+  </data>
+  <data name="&gt;&gt;numericUpDown1.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="label11.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="label11.Location" type="System.Drawing.Point, System.Drawing">
+    <value>571, 20</value>
+  </data>
+  <data name="label11.Size" type="System.Drawing.Size, System.Drawing">
+    <value>39, 17</value>
+  </data>
+  <data name="label11.TabIndex" type="System.Int32, mscorlib">
+    <value>5</value>
+  </data>
+  <data name="label11.Text" xml:space="preserve">
+    <value>&amp;MAX:</value>
+  </data>
+  <data name="&gt;&gt;label11.Name" xml:space="preserve">
+    <value>label11</value>
+  </data>
+  <data name="&gt;&gt;label11.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;label11.Parent" xml:space="preserve">
+    <value>HistoryTabPage</value>
+  </data>
+  <data name="&gt;&gt;label11.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="textBox2.Location" type="System.Drawing.Point, System.Drawing">
+    <value>6, 79</value>
+  </data>
+  <data name="textBox2.Size" type="System.Drawing.Size, System.Drawing">
+    <value>448, 23</value>
+  </data>
+  <data name="textBox2.TabIndex" type="System.Int32, mscorlib">
+    <value>4</value>
+  </data>
+  <data name="&gt;&gt;textBox2.Name" xml:space="preserve">
+    <value>textBox2</value>
+  </data>
+  <data name="&gt;&gt;textBox2.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;textBox2.Parent" xml:space="preserve">
+    <value>HistoryTabPage</value>
+  </data>
+  <data name="&gt;&gt;textBox2.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="button2.Location" type="System.Drawing.Point, System.Drawing">
+    <value>460, 79</value>
+  </data>
+  <data name="button2.Size" type="System.Drawing.Size, System.Drawing">
+    <value>150, 23</value>
+  </data>
+  <data name="button2.TabIndex" type="System.Int32, mscorlib">
+    <value>3</value>
+  </data>
+  <data name="button2.Text" xml:space="preserve">
+    <value>&amp;Remove</value>
+  </data>
+  <data name="&gt;&gt;button2.Name" xml:space="preserve">
+    <value>button2</value>
+  </data>
+  <data name="&gt;&gt;button2.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;button2.Parent" xml:space="preserve">
+    <value>HistoryTabPage</value>
+  </data>
+  <data name="&gt;&gt;button2.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="button1.Enabled" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="button1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>612, 79</value>
+  </data>
+  <data name="button1.Size" type="System.Drawing.Size, System.Drawing">
+    <value>150, 23</value>
+  </data>
+  <data name="button1.TabIndex" type="System.Int32, mscorlib">
+    <value>2</value>
+  </data>
+  <data name="button1.Text" xml:space="preserve">
+    <value>Remove &amp;All...</value>
+  </data>
+  <data name="&gt;&gt;button1.Name" xml:space="preserve">
+    <value>button1</value>
+  </data>
+  <data name="&gt;&gt;button1.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;button1.Parent" xml:space="preserve">
+    <value>HistoryTabPage</value>
+  </data>
+  <data name="&gt;&gt;button1.ZOrder" xml:space="preserve">
+    <value>4</value>
+  </data>
+  <data name="listView1.Enabled" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="listView1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>6, 108</value>
+  </data>
+  <data name="listView1.Size" type="System.Drawing.Size, System.Drawing">
+    <value>756, 253</value>
+  </data>
+  <data name="listView1.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
+  <data name="&gt;&gt;listView1.Name" xml:space="preserve">
+    <value>listView1</value>
+  </data>
+  <data name="&gt;&gt;listView1.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ListView, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;listView1.Parent" xml:space="preserve">
+    <value>HistoryTabPage</value>
+  </data>
+  <data name="&gt;&gt;listView1.ZOrder" xml:space="preserve">
+    <value>5</value>
+  </data>
+  <data name="history_useExtensionHistory.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="history_useExtensionHistory.Enabled" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="history_useExtensionHistory.Location" type="System.Drawing.Point, System.Drawing">
+    <value>10, 16</value>
+  </data>
+  <data name="history_useExtensionHistory.Size" type="System.Drawing.Size, System.Drawing">
+    <value>153, 21</value>
+  </data>
+  <data name="history_useExtensionHistory.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="history_useExtensionHistory.Text" xml:space="preserve">
+    <value>&amp;Use Extension History</value>
+  </data>
+  <data name="&gt;&gt;history_useExtensionHistory.Name" xml:space="preserve">
+    <value>history_useExtensionHistory</value>
+  </data>
+  <data name="&gt;&gt;history_useExtensionHistory.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;history_useExtensionHistory.Parent" xml:space="preserve">
+    <value>HistoryTabPage</value>
+  </data>
+  <data name="&gt;&gt;history_useExtensionHistory.ZOrder" xml:space="preserve">
+    <value>6</value>
+  </data>
   <data name="HistoryTabPage.Location" type="System.Drawing.Point, System.Drawing">
     <value>4, 26</value>
   </data>
@@ -1179,6 +1434,84 @@ please check the box below and click Uninstall.</value>
   <data name="&gt;&gt;UninstallTabPage.ZOrder" xml:space="preserve">
     <value>3</value>
   </data>
+  <data name="button3.Location" type="System.Drawing.Point, System.Drawing">
+    <value>19, 48</value>
+  </data>
+  <data name="button3.Size" type="System.Drawing.Size, System.Drawing">
+    <value>160, 23</value>
+  </data>
+  <data name="button3.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
+  <data name="button3.Text" xml:space="preserve">
+    <value>&amp;Open Registry...</value>
+  </data>
+  <data name="&gt;&gt;button3.Name" xml:space="preserve">
+    <value>button3</value>
+  </data>
+  <data name="&gt;&gt;button3.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;button3.Parent" xml:space="preserve">
+    <value>advancedTabPage</value>
+  </data>
+  <data name="&gt;&gt;button3.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="label12.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="label12.Location" type="System.Drawing.Point, System.Drawing">
+    <value>19, 19</value>
+  </data>
+  <data name="label12.Size" type="System.Drawing.Size, System.Drawing">
+    <value>285, 17</value>
+  </data>
+  <data name="label12.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="label12.Text" xml:space="preserve">
+    <value>Open the NewFile++ configuration registry key.</value>
+  </data>
+  <data name="&gt;&gt;label12.Name" xml:space="preserve">
+    <value>label12</value>
+  </data>
+  <data name="&gt;&gt;label12.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;label12.Parent" xml:space="preserve">
+    <value>advancedTabPage</value>
+  </data>
+  <data name="&gt;&gt;label12.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="advancedTabPage.Location" type="System.Drawing.Point, System.Drawing">
+    <value>4, 26</value>
+  </data>
+  <data name="advancedTabPage.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>3, 3, 3, 3</value>
+  </data>
+  <data name="advancedTabPage.Size" type="System.Drawing.Size, System.Drawing">
+    <value>768, 367</value>
+  </data>
+  <data name="advancedTabPage.TabIndex" type="System.Int32, mscorlib">
+    <value>4</value>
+  </data>
+  <data name="advancedTabPage.Text" xml:space="preserve">
+    <value>Advanced</value>
+  </data>
+  <data name="&gt;&gt;advancedTabPage.Name" xml:space="preserve">
+    <value>advancedTabPage</value>
+  </data>
+  <data name="&gt;&gt;advancedTabPage.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TabPage, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;advancedTabPage.Parent" xml:space="preserve">
+    <value>TabControl</value>
+  </data>
+  <data name="&gt;&gt;advancedTabPage.ZOrder" xml:space="preserve">
+    <value>4</value>
+  </data>
   <data name="TabControl.Location" type="System.Drawing.Point, System.Drawing">
     <value>12, 12</value>
   </data>
@@ -1198,7 +1531,7 @@ please check the box below and click Uninstall.</value>
     <value>$this</value>
   </data>
   <data name="&gt;&gt;TabControl.ZOrder" xml:space="preserve">
-    <value>4</value>
+    <value>5</value>
   </data>
   <data name="cancelButton.Location" type="System.Drawing.Point, System.Drawing">
     <value>713, 415</value>
@@ -1222,7 +1555,7 @@ please check the box below and click Uninstall.</value>
     <value>$this</value>
   </data>
   <data name="&gt;&gt;cancelButton.ZOrder" xml:space="preserve">
-    <value>3</value>
+    <value>4</value>
   </data>
   <data name="applyButton.Location" type="System.Drawing.Point, System.Drawing">
     <value>632, 415</value>
@@ -1246,7 +1579,7 @@ please check the box below and click Uninstall.</value>
     <value>$this</value>
   </data>
   <data name="&gt;&gt;applyButton.ZOrder" xml:space="preserve">
-    <value>2</value>
+    <value>3</value>
   </data>
   <data name="okButton.Location" type="System.Drawing.Point, System.Drawing">
     <value>551, 415</value>
@@ -1270,7 +1603,7 @@ please check the box below and click Uninstall.</value>
     <value>$this</value>
   </data>
   <data name="&gt;&gt;okButton.ZOrder" xml:space="preserve">
-    <value>1</value>
+    <value>2</value>
   </data>
   <data name="aboutButton.Location" type="System.Drawing.Point, System.Drawing">
     <value>12, 415</value>
@@ -1294,6 +1627,30 @@ please check the box below and click Uninstall.</value>
     <value>$this</value>
   </data>
   <data name="&gt;&gt;aboutButton.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="helpButton.Location" type="System.Drawing.Point, System.Drawing">
+    <value>93, 415</value>
+  </data>
+  <data name="helpButton.Size" type="System.Drawing.Size, System.Drawing">
+    <value>75, 23</value>
+  </data>
+  <data name="helpButton.TabIndex" type="System.Int32, mscorlib">
+    <value>5</value>
+  </data>
+  <data name="helpButton.Text" xml:space="preserve">
+    <value>&amp;Help</value>
+  </data>
+  <data name="&gt;&gt;helpButton.Name" xml:space="preserve">
+    <value>helpButton</value>
+  </data>
+  <data name="&gt;&gt;helpButton.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;helpButton.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;helpButton.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
   <metadata name="$this.Localizable" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
