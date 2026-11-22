@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!--
     Microsoft ResX Schema
@@ -132,7 +132,7 @@
     <value>1</value>
   </data>
   <data name="main_useNoTextStyle.Text" xml:space="preserve">
-    <value>Use No Text Style</value>
+    <value>Use No &amp;Text Style</value>
   </data>
   <data name="&gt;&gt;main_useNoTextStyle.Name" xml:space="preserve">
     <value>main_useNoTextStyle</value>
@@ -159,7 +159,7 @@
     <value>2</value>
   </data>
   <data name="main_LoseClose.Text" xml:space="preserve">
-    <value>Close the window when you lose focus.</value>
+    <value>&amp;Close the window when you lose focus.</value>
   </data>
   <data name="&gt;&gt;main_LoseClose.Name" xml:space="preserve">
     <value>main_LoseClose</value>
@@ -186,7 +186,7 @@
     <value>0</value>
   </data>
   <data name="useNoButtonStyle.Text" xml:space="preserve">
-    <value>Use No Button Style</value>
+    <value>Use No &amp;Button Style</value>
   </data>
   <data name="&gt;&gt;useNoButtonStyle.Name" xml:space="preserve">
     <value>useNoButtonStyle</value>
@@ -426,6 +426,9 @@ Note: The bottom menu item may be in "New..." under the menu.
   </data>
   <data name="menu_dirBack_icon_iconBox.Size" type="System.Drawing.Size, System.Drawing">
     <value>86, 52</value>
+  </data>
+  <data name="menu_dirBack_icon_iconBox.SizeMode" type="System.Windows.Forms.PictureBoxSizeMode, System.Windows.Forms">
+    <value>CenterImage</value>
   </data>
   <data name="menu_dirBack_icon_iconBox.TabIndex" type="System.Int32, mscorlib">
     <value>3</value>
@@ -671,6 +674,9 @@ by default, the menu does not have an icon, click Select to set an icon.</value>
   <data name="&gt;&gt;menu_add_openRegExtension.ZOrder" xml:space="preserve">
     <value>1</value>
   </data>
+  <data name="comboBox1.Enabled" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
   <data name="comboBox1.Items" xml:space="preserve">
     <value>Top</value>
   </data>
@@ -700,6 +706,9 @@ by default, the menu does not have an icon, click Select to set an icon.</value>
   </data>
   <data name="label10.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
+  </data>
+  <data name="label10.Enabled" type="System.Boolean, mscorlib">
+    <value>False</value>
   </data>
   <data name="label10.Location" type="System.Drawing.Point, System.Drawing">
     <value>10, 19</value>
@@ -783,7 +792,7 @@ by default, the menu does not have an icon, click Select to set an icon.</value>
     <value>2</value>
   </data>
   <data name="menu_add_icon_select.Text" xml:space="preserve">
-    <value>&amp;Selecet</value>
+    <value>&amp;Select</value>
   </data>
   <data name="&gt;&gt;menu_add_icon_select.Name" xml:space="preserve">
     <value>menu_add_icon_select</value>
@@ -797,25 +806,28 @@ by default, the menu does not have an icon, click Select to set an icon.</value>
   <data name="&gt;&gt;menu_add_icon_select.ZOrder" xml:space="preserve">
     <value>1</value>
   </data>
-  <data name="pictureBox1.Location" type="System.Drawing.Point, System.Drawing">
+  <data name="menu_add_iconBox.Location" type="System.Drawing.Point, System.Drawing">
     <value>641, 22</value>
   </data>
-  <data name="pictureBox1.Size" type="System.Drawing.Size, System.Drawing">
+  <data name="menu_add_iconBox.Size" type="System.Drawing.Size, System.Drawing">
     <value>78, 50</value>
   </data>
-  <data name="pictureBox1.TabIndex" type="System.Int32, mscorlib">
+  <data name="menu_add_iconBox.SizeMode" type="System.Windows.Forms.PictureBoxSizeMode, System.Windows.Forms">
+    <value>CenterImage</value>
+  </data>
+  <data name="menu_add_iconBox.TabIndex" type="System.Int32, mscorlib">
     <value>1</value>
   </data>
-  <data name="&gt;&gt;pictureBox1.Name" xml:space="preserve">
-    <value>pictureBox1</value>
+  <data name="&gt;&gt;menu_add_iconBox.Name" xml:space="preserve">
+    <value>menu_add_iconBox</value>
   </data>
-  <data name="&gt;&gt;pictureBox1.Type" xml:space="preserve">
+  <data name="&gt;&gt;menu_add_iconBox.Type" xml:space="preserve">
     <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="&gt;&gt;pictureBox1.Parent" xml:space="preserve">
+  <data name="&gt;&gt;menu_add_iconBox.Parent" xml:space="preserve">
     <value>menu_add_icon</value>
   </data>
-  <data name="&gt;&gt;pictureBox1.ZOrder" xml:space="preserve">
+  <data name="&gt;&gt;menu_add_iconBox.ZOrder" xml:space="preserve">
     <value>2</value>
   </data>
   <data name="label9.AutoSize" type="System.Boolean, mscorlib">
@@ -873,10 +885,10 @@ by default, the menu does not have an icon, click Select to set an icon.
     <value>3</value>
   </data>
   <data name="menu_add_friendlyTypeName.Location" type="System.Drawing.Point, System.Drawing">
-    <value>145, 93</value>
+    <value>181, 93</value>
   </data>
   <data name="menu_add_friendlyTypeName.Size" type="System.Drawing.Size, System.Drawing">
-    <value>600, 23</value>
+    <value>564, 23</value>
   </data>
   <data name="menu_add_friendlyTypeName.TabIndex" type="System.Int32, mscorlib">
     <value>6</value>
@@ -900,13 +912,13 @@ by default, the menu does not have an icon, click Select to set an icon.
     <value>20, 96</value>
   </data>
   <data name="label8.Size" type="System.Drawing.Size, System.Drawing">
-    <value>119, 17</value>
+    <value>155, 17</value>
   </data>
   <data name="label8.TabIndex" type="System.Int32, mscorlib">
     <value>5</value>
   </data>
   <data name="label8.Text" xml:space="preserve">
-    <value>&amp;FriendlyTypeName:</value>
+    <value>&amp;FriendlyTypeName (Text):</value>
   </data>
   <data name="&gt;&gt;label8.Name" xml:space="preserve">
     <value>label8</value>
@@ -921,10 +933,10 @@ by default, the menu does not have an icon, click Select to set an icon.
     <value>5</value>
   </data>
   <data name="menu_add_typeName.Location" type="System.Drawing.Point, System.Drawing">
-    <value>145, 64</value>
+    <value>181, 64</value>
   </data>
   <data name="menu_add_typeName.Size" type="System.Drawing.Size, System.Drawing">
-    <value>600, 23</value>
+    <value>564, 23</value>
   </data>
   <data name="menu_add_typeName.TabIndex" type="System.Int32, mscorlib">
     <value>4</value>
@@ -972,10 +984,10 @@ by default, the menu does not have an icon, click Select to set an icon.
     <value>7</value>
   </data>
   <data name="menu_add_extension.Location" type="System.Drawing.Point, System.Drawing">
-    <value>145, 35</value>
+    <value>181, 35</value>
   </data>
   <data name="menu_add_extension.Size" type="System.Drawing.Size, System.Drawing">
-    <value>600, 23</value>
+    <value>564, 23</value>
   </data>
   <data name="menu_add_extension.TabIndex" type="System.Int32, mscorlib">
     <value>2</value>
@@ -1124,11 +1136,14 @@ by default, the menu does not have an icon, click Select to set an icon.
   <data name="&gt;&gt;menuTabPage.ZOrder" xml:space="preserve">
     <value>1</value>
   </data>
+  <data name="numericUpDown1.Enabled" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
   <data name="numericUpDown1.Location" type="System.Drawing.Point, System.Drawing">
-    <value>612, 18</value>
+    <value>55, 42</value>
   </data>
   <data name="numericUpDown1.Size" type="System.Drawing.Size, System.Drawing">
-    <value>150, 23</value>
+    <value>108, 23</value>
   </data>
   <data name="numericUpDown1.TabIndex" type="System.Int32, mscorlib">
     <value>6</value>
@@ -1148,8 +1163,11 @@ by default, the menu does not have an icon, click Select to set an icon.
   <data name="label11.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
+  <data name="label11.Enabled" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
   <data name="label11.Location" type="System.Drawing.Point, System.Drawing">
-    <value>571, 20</value>
+    <value>10, 44</value>
   </data>
   <data name="label11.Size" type="System.Drawing.Size, System.Drawing">
     <value>39, 17</value>
@@ -1172,56 +1190,11 @@ by default, the menu does not have an icon, click Select to set an icon.
   <data name="&gt;&gt;label11.ZOrder" xml:space="preserve">
     <value>1</value>
   </data>
-  <data name="textBox2.Location" type="System.Drawing.Point, System.Drawing">
-    <value>6, 79</value>
-  </data>
-  <data name="textBox2.Size" type="System.Drawing.Size, System.Drawing">
-    <value>448, 23</value>
-  </data>
-  <data name="textBox2.TabIndex" type="System.Int32, mscorlib">
-    <value>4</value>
-  </data>
-  <data name="&gt;&gt;textBox2.Name" xml:space="preserve">
-    <value>textBox2</value>
-  </data>
-  <data name="&gt;&gt;textBox2.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;textBox2.Parent" xml:space="preserve">
-    <value>HistoryTabPage</value>
-  </data>
-  <data name="&gt;&gt;textBox2.ZOrder" xml:space="preserve">
-    <value>2</value>
-  </data>
-  <data name="button2.Location" type="System.Drawing.Point, System.Drawing">
-    <value>460, 79</value>
-  </data>
-  <data name="button2.Size" type="System.Drawing.Size, System.Drawing">
-    <value>150, 23</value>
-  </data>
-  <data name="button2.TabIndex" type="System.Int32, mscorlib">
-    <value>3</value>
-  </data>
-  <data name="button2.Text" xml:space="preserve">
-    <value>&amp;Remove</value>
-  </data>
-  <data name="&gt;&gt;button2.Name" xml:space="preserve">
-    <value>button2</value>
-  </data>
-  <data name="&gt;&gt;button2.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;button2.Parent" xml:space="preserve">
-    <value>HistoryTabPage</value>
-  </data>
-  <data name="&gt;&gt;button2.ZOrder" xml:space="preserve">
-    <value>3</value>
-  </data>
   <data name="button1.Enabled" type="System.Boolean, mscorlib">
     <value>False</value>
   </data>
   <data name="button1.Location" type="System.Drawing.Point, System.Drawing">
-    <value>612, 79</value>
+    <value>6, 338</value>
   </data>
   <data name="button1.Size" type="System.Drawing.Size, System.Drawing">
     <value>150, 23</value>
@@ -1242,31 +1215,7 @@ by default, the menu does not have an icon, click Select to set an icon.
     <value>HistoryTabPage</value>
   </data>
   <data name="&gt;&gt;button1.ZOrder" xml:space="preserve">
-    <value>4</value>
-  </data>
-  <data name="listView1.Enabled" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
-  <data name="listView1.Location" type="System.Drawing.Point, System.Drawing">
-    <value>6, 108</value>
-  </data>
-  <data name="listView1.Size" type="System.Drawing.Size, System.Drawing">
-    <value>756, 253</value>
-  </data>
-  <data name="listView1.TabIndex" type="System.Int32, mscorlib">
-    <value>1</value>
-  </data>
-  <data name="&gt;&gt;listView1.Name" xml:space="preserve">
-    <value>listView1</value>
-  </data>
-  <data name="&gt;&gt;listView1.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ListView, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;listView1.Parent" xml:space="preserve">
-    <value>HistoryTabPage</value>
-  </data>
-  <data name="&gt;&gt;listView1.ZOrder" xml:space="preserve">
-    <value>5</value>
+    <value>2</value>
   </data>
   <data name="history_useExtensionHistory.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -1296,7 +1245,7 @@ by default, the menu does not have an icon, click Select to set an icon.
     <value>HistoryTabPage</value>
   </data>
   <data name="&gt;&gt;history_useExtensionHistory.ZOrder" xml:space="preserve">
-    <value>6</value>
+    <value>3</value>
   </data>
   <data name="HistoryTabPage.Location" type="System.Drawing.Point, System.Drawing">
     <value>4, 26</value>

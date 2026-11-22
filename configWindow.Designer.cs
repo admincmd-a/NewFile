@@ -1,4 +1,4 @@
-﻿namespace NewFile__ {
+namespace NewFile__ {
 	partial class configWindow {
 		/// <summary>
 		/// Required designer variable.
@@ -26,6 +26,7 @@
 			System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(configWindow));
 			TabControl = new TabControl();
 			MainWindowTabPage = new TabPage();
+			main_useNoTextStyle = new CheckBox();
 			main_LoseClose = new CheckBox();
 			useNoButtonStyle = new CheckBox();
 			menuTabPage = new TabPage();
@@ -54,7 +55,7 @@
 			menu_add_icon = new GroupBox();
 			menu_add_icon_remove = new Button();
 			menu_add_icon_select = new Button();
-			pictureBox1 = new PictureBox();
+			menu_add_iconBox = new PictureBox();
 			label9 = new Label();
 			menu_add_friendlyTypeName = new TextBox();
 			label8 = new Label();
@@ -64,26 +65,22 @@
 			label6 = new Label();
 			menu_add_enable = new CheckBox();
 			HistoryTabPage = new TabPage();
+			numericUpDown1 = new NumericUpDown();
+			label11 = new Label();
 			button1 = new Button();
-			listView1 = new ListView();
 			history_useExtensionHistory = new CheckBox();
 			UninstallTabPage = new TabPage();
 			uninstallButton = new Button();
 			UninstallCheckBox = new CheckBox();
 			label1 = new Label();
+			advancedTabPage = new TabPage();
+			button3 = new Button();
+			label12 = new Label();
 			cancelButton = new Button();
 			applyButton = new Button();
 			okButton = new Button();
 			aboutButton = new Button();
 			helpButton = new Button();
-			main_useNoTextStyle = new CheckBox();
-			button2 = new Button();
-			textBox2 = new TextBox();
-			label11 = new Label();
-			numericUpDown1 = new NumericUpDown();
-			advancedTabPage = new TabPage();
-			label12 = new Label();
-			button3 = new Button();
 			TabControl.SuspendLayout();
 			MainWindowTabPage.SuspendLayout();
 			menuTabPage.SuspendLayout();
@@ -95,10 +92,10 @@
 			menu_add.SuspendLayout();
 			menu_add_place.SuspendLayout();
 			menu_add_icon.SuspendLayout();
-			((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
+			((System.ComponentModel.ISupportInitialize)menu_add_iconBox).BeginInit();
 			HistoryTabPage.SuspendLayout();
-			UninstallTabPage.SuspendLayout();
 			((System.ComponentModel.ISupportInitialize)numericUpDown1).BeginInit();
+			UninstallTabPage.SuspendLayout();
 			advancedTabPage.SuspendLayout();
 			SuspendLayout();
 			// 
@@ -121,6 +118,12 @@
 			resources.ApplyResources(MainWindowTabPage, "MainWindowTabPage");
 			MainWindowTabPage.Name = "MainWindowTabPage";
 			MainWindowTabPage.UseVisualStyleBackColor = true;
+			// 
+			// main_useNoTextStyle
+			// 
+			resources.ApplyResources(main_useNoTextStyle, "main_useNoTextStyle");
+			main_useNoTextStyle.Name = "main_useNoTextStyle";
+			main_useNoTextStyle.UseVisualStyleBackColor = true;
 			// 
 			// main_LoseClose
 			// 
@@ -172,6 +175,7 @@
 			resources.ApplyResources(menu_dirBack_regisrty, "menu_dirBack_regisrty");
 			menu_dirBack_regisrty.Name = "menu_dirBack_regisrty";
 			menu_dirBack_regisrty.UseVisualStyleBackColor = true;
+			menu_dirBack_regisrty.Click += menu_dirBack_regisrty_Click_1;
 			// 
 			// menu_dirBack_enable
 			// 
@@ -222,18 +226,21 @@
 			resources.ApplyResources(menu_dirBack_icon_iconBox, "menu_dirBack_icon_iconBox");
 			menu_dirBack_icon_iconBox.Name = "menu_dirBack_icon_iconBox";
 			menu_dirBack_icon_iconBox.TabStop = false;
+			menu_dirBack_icon_iconBox.Click += menu_dirBack_icon_iconBox_Click;
 			// 
 			// menu_dirBack_icon_removeButton
 			// 
 			resources.ApplyResources(menu_dirBack_icon_removeButton, "menu_dirBack_icon_removeButton");
 			menu_dirBack_icon_removeButton.Name = "menu_dirBack_icon_removeButton";
 			menu_dirBack_icon_removeButton.UseVisualStyleBackColor = true;
+			menu_dirBack_icon_removeButton.Click += menu_dirBack_icon_removeButton_Click;
 			// 
 			// menu_dirBack_icon_selectButton
 			// 
 			resources.ApplyResources(menu_dirBack_icon_selectButton, "menu_dirBack_icon_selectButton");
 			menu_dirBack_icon_selectButton.Name = "menu_dirBack_icon_selectButton";
 			menu_dirBack_icon_selectButton.UseVisualStyleBackColor = true;
+			menu_dirBack_icon_selectButton.Click += menu_dirBack_icon_selectButton_Click;
 			// 
 			// label4
 			// 
@@ -272,12 +279,14 @@
 			resources.ApplyResources(menu_add_openRegTypeName, "menu_add_openRegTypeName");
 			menu_add_openRegTypeName.Name = "menu_add_openRegTypeName";
 			menu_add_openRegTypeName.UseVisualStyleBackColor = true;
+			menu_add_openRegTypeName.Click += menu_add_openRegTypeName_Click;
 			// 
 			// menu_add_openRegExtension
 			// 
 			resources.ApplyResources(menu_add_openRegExtension, "menu_add_openRegExtension");
 			menu_add_openRegExtension.Name = "menu_add_openRegExtension";
 			menu_add_openRegExtension.UseVisualStyleBackColor = true;
+			menu_add_openRegExtension.Click += menu_add_openRegExtension_Click_1;
 			// 
 			// menu_add_place
 			// 
@@ -289,10 +298,11 @@
 			// 
 			// comboBox1
 			// 
+			comboBox1.DisplayMember = "1";
 			comboBox1.DropDownStyle = ComboBoxStyle.DropDownList;
+			resources.ApplyResources(comboBox1, "comboBox1");
 			comboBox1.FormattingEnabled = true;
 			comboBox1.Items.AddRange(new object[] { resources.GetString("comboBox1.Items"), resources.GetString("comboBox1.Items1") });
-			resources.ApplyResources(comboBox1, "comboBox1");
 			comboBox1.Name = "comboBox1";
 			// 
 			// label10
@@ -304,7 +314,7 @@
 			// 
 			menu_add_icon.Controls.Add(menu_add_icon_remove);
 			menu_add_icon.Controls.Add(menu_add_icon_select);
-			menu_add_icon.Controls.Add(pictureBox1);
+			menu_add_icon.Controls.Add(menu_add_iconBox);
 			menu_add_icon.Controls.Add(label9);
 			resources.ApplyResources(menu_add_icon, "menu_add_icon");
 			menu_add_icon.Name = "menu_add_icon";
@@ -315,20 +325,21 @@
 			resources.ApplyResources(menu_add_icon_remove, "menu_add_icon_remove");
 			menu_add_icon_remove.Name = "menu_add_icon_remove";
 			menu_add_icon_remove.UseVisualStyleBackColor = true;
+			menu_add_icon_remove.Click += menu_add_icon_remove_Click;
 			// 
 			// menu_add_icon_select
 			// 
 			resources.ApplyResources(menu_add_icon_select, "menu_add_icon_select");
 			menu_add_icon_select.Name = "menu_add_icon_select";
 			menu_add_icon_select.UseVisualStyleBackColor = true;
-			menu_add_icon_select.Click += button1_Click;
+			menu_add_icon_select.Click += menu_add_icon_select_Click;
 			// 
-			// pictureBox1
+			// menu_add_iconBox
 			// 
-			resources.ApplyResources(pictureBox1, "pictureBox1");
-			pictureBox1.Name = "pictureBox1";
-			pictureBox1.TabStop = false;
-			pictureBox1.Click += pictureBox1_Click;
+			resources.ApplyResources(menu_add_iconBox, "menu_add_iconBox");
+			menu_add_iconBox.Name = "menu_add_iconBox";
+			menu_add_iconBox.TabStop = false;
+			menu_add_iconBox.Click += pictureBox1_Click;
 			// 
 			// label9
 			// 
@@ -377,26 +388,28 @@
 			// 
 			HistoryTabPage.Controls.Add(numericUpDown1);
 			HistoryTabPage.Controls.Add(label11);
-			HistoryTabPage.Controls.Add(textBox2);
-			HistoryTabPage.Controls.Add(button2);
 			HistoryTabPage.Controls.Add(button1);
-			HistoryTabPage.Controls.Add(listView1);
 			HistoryTabPage.Controls.Add(history_useExtensionHistory);
 			resources.ApplyResources(HistoryTabPage, "HistoryTabPage");
 			HistoryTabPage.Name = "HistoryTabPage";
 			HistoryTabPage.UseVisualStyleBackColor = true;
+			// 
+			// numericUpDown1
+			// 
+			resources.ApplyResources(numericUpDown1, "numericUpDown1");
+			numericUpDown1.Name = "numericUpDown1";
+			numericUpDown1.Value = new decimal(new int[] { 30, 0, 0, 0 });
+			// 
+			// label11
+			// 
+			resources.ApplyResources(label11, "label11");
+			label11.Name = "label11";
 			// 
 			// button1
 			// 
 			resources.ApplyResources(button1, "button1");
 			button1.Name = "button1";
 			button1.UseVisualStyleBackColor = true;
-			// 
-			// listView1
-			// 
-			resources.ApplyResources(listView1, "listView1");
-			listView1.Name = "listView1";
-			listView1.UseCompatibleStateImageBehavior = false;
 			// 
 			// history_useExtensionHistory
 			// 
@@ -431,23 +444,46 @@
 			resources.ApplyResources(label1, "label1");
 			label1.Name = "label1";
 			// 
+			// advancedTabPage
+			// 
+			advancedTabPage.Controls.Add(button3);
+			advancedTabPage.Controls.Add(label12);
+			resources.ApplyResources(advancedTabPage, "advancedTabPage");
+			advancedTabPage.Name = "advancedTabPage";
+			advancedTabPage.UseVisualStyleBackColor = true;
+			// 
+			// button3
+			// 
+			resources.ApplyResources(button3, "button3");
+			button3.Name = "button3";
+			button3.UseVisualStyleBackColor = true;
+			button3.Click += button3_Click;
+			// 
+			// label12
+			// 
+			resources.ApplyResources(label12, "label12");
+			label12.Name = "label12";
+			// 
 			// cancelButton
 			// 
 			resources.ApplyResources(cancelButton, "cancelButton");
 			cancelButton.Name = "cancelButton";
 			cancelButton.UseVisualStyleBackColor = true;
+			cancelButton.Click += cancelButton_Click;
 			// 
 			// applyButton
 			// 
 			resources.ApplyResources(applyButton, "applyButton");
 			applyButton.Name = "applyButton";
 			applyButton.UseVisualStyleBackColor = true;
+			applyButton.Click += applyButton_Click;
 			// 
 			// okButton
 			// 
 			resources.ApplyResources(okButton, "okButton");
 			okButton.Name = "okButton";
 			okButton.UseVisualStyleBackColor = true;
+			okButton.Click += okButton_Click;
 			// 
 			// aboutButton
 			// 
@@ -460,53 +496,6 @@
 			resources.ApplyResources(helpButton, "helpButton");
 			helpButton.Name = "helpButton";
 			helpButton.UseVisualStyleBackColor = true;
-			// 
-			// main_useNoTextStyle
-			// 
-			resources.ApplyResources(main_useNoTextStyle, "main_useNoTextStyle");
-			main_useNoTextStyle.Name = "main_useNoTextStyle";
-			main_useNoTextStyle.UseVisualStyleBackColor = true;
-			// 
-			// button2
-			// 
-			resources.ApplyResources(button2, "button2");
-			button2.Name = "button2";
-			button2.UseVisualStyleBackColor = true;
-			// 
-			// textBox2
-			// 
-			resources.ApplyResources(textBox2, "textBox2");
-			textBox2.Name = "textBox2";
-			// 
-			// label11
-			// 
-			resources.ApplyResources(label11, "label11");
-			label11.Name = "label11";
-			// 
-			// numericUpDown1
-			// 
-			resources.ApplyResources(numericUpDown1, "numericUpDown1");
-			numericUpDown1.Name = "numericUpDown1";
-			numericUpDown1.Value = new decimal(new int[] { 30, 0, 0, 0 });
-			// 
-			// advancedTabPage
-			// 
-			advancedTabPage.Controls.Add(button3);
-			advancedTabPage.Controls.Add(label12);
-			resources.ApplyResources(advancedTabPage, "advancedTabPage");
-			advancedTabPage.Name = "advancedTabPage";
-			advancedTabPage.UseVisualStyleBackColor = true;
-			// 
-			// label12
-			// 
-			resources.ApplyResources(label12, "label12");
-			label12.Name = "label12";
-			// 
-			// button3
-			// 
-			resources.ApplyResources(button3, "button3");
-			button3.Name = "button3";
-			button3.UseVisualStyleBackColor = true;
 			// 
 			// configWindow
 			// 
@@ -542,12 +531,12 @@
 			menu_add_place.PerformLayout();
 			menu_add_icon.ResumeLayout(false);
 			menu_add_icon.PerformLayout();
-			((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
+			((System.ComponentModel.ISupportInitialize)menu_add_iconBox).EndInit();
 			HistoryTabPage.ResumeLayout(false);
 			HistoryTabPage.PerformLayout();
+			((System.ComponentModel.ISupportInitialize)numericUpDown1).EndInit();
 			UninstallTabPage.ResumeLayout(false);
 			UninstallTabPage.PerformLayout();
-			((System.ComponentModel.ISupportInitialize)numericUpDown1).EndInit();
 			advancedTabPage.ResumeLayout(false);
 			advancedTabPage.PerformLayout();
 			ResumeLayout(false);
@@ -592,7 +581,7 @@
 		private Label label8;
 		private GroupBox menu_add_icon;
 		private Button menu_add_icon_select;
-		private PictureBox pictureBox1;
+		private PictureBox menu_add_iconBox;
 		private Label label9;
 		private TextBox menu_add_friendlyTypeName;
 		private Button menu_add_icon_remove;
@@ -605,13 +594,10 @@
 		private CheckBox history_useExtensionHistory;
 		private CheckBox main_LoseClose;
 		private Button button1;
-		private ListView listView1;
 		private Button helpButton;
 		private CheckBox main_useNoTextStyle;
 		private NumericUpDown numericUpDown1;
 		private Label label11;
-		private TextBox textBox2;
-		private Button button2;
 		private TabPage advancedTabPage;
 		private Label label12;
 		private Button button3;
