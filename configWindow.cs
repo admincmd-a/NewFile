@@ -116,13 +116,13 @@ namespace NewFile__ {
 				// 写位置参数
 				string placeStr = string.Empty;
 				switch (menu_dirBack_placeCombo.SelectedIndex) {
-					case 0:
+					case 2:
 						placeStr = "bottom";
 						break;
 					case 1:
 						placeStr = "top";
 						break;
-					case 2:
+					case 0:
 					default:
 						placeStr = "";
 						break;
@@ -238,8 +238,8 @@ namespace NewFile__ {
 				string? position = key.GetValue(PositionValue) as string;
 				menu_dirBack_placeCombo.SelectedIndex = position switch {
 					"top" => 1,
-					"bottom" => 0,
-					_ => 2,
+					"bottom" => 2,
+					_ => 0,
 				};
 			}
 
@@ -407,8 +407,8 @@ namespace NewFile__ {
 		private void startRegistryEditor(string path) {
 			try {
 				ProcessStartInfo startInfo = new ProcessStartInfo {
-					FileName = "regedit.exe",
-					Arguments = path,
+					FileName = @".\regjump\regjump.exe",
+					Arguments = "\"" + path + "\"",
 					UseShellExecute = true, // 必须为 true，才能使用 Shell 动词
 					Verb = "runas"         // 指定 "runas" 动词以请求管理员权限
 				};

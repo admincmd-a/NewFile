@@ -538,7 +538,7 @@ namespace NewFile__ {
 				return true;
 			}
 
-			if (File.Exists(filePathInArg)) {
+			if (Path.Exists(Path.GetDirectoryName(filePathInArg))) {
 				// 从新建菜单传入，去掉文件名
 				basePath = Path.GetDirectoryName(filePathInArg) ?? string.Empty;
 				return true;
