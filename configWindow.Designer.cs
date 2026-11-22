@@ -26,6 +26,7 @@ namespace NewFile__ {
 			System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(configWindow));
 			TabControl = new TabControl();
 			MainWindowTabPage = new TabPage();
+			main_useNoneTitleBar = new CheckBox();
 			main_useNoTextStyle = new CheckBox();
 			main_LoseClose = new CheckBox();
 			useNoButtonStyle = new CheckBox();
@@ -65,7 +66,7 @@ namespace NewFile__ {
 			label6 = new Label();
 			menu_add_enable = new CheckBox();
 			HistoryTabPage = new TabPage();
-			numericUpDown1 = new NumericUpDown();
+			history_max_numSel = new NumericUpDown();
 			label11 = new Label();
 			button1 = new Button();
 			history_useExtensionHistory = new CheckBox();
@@ -94,7 +95,7 @@ namespace NewFile__ {
 			menu_add_icon.SuspendLayout();
 			((System.ComponentModel.ISupportInitialize)menu_add_iconBox).BeginInit();
 			HistoryTabPage.SuspendLayout();
-			((System.ComponentModel.ISupportInitialize)numericUpDown1).BeginInit();
+			((System.ComponentModel.ISupportInitialize)history_max_numSel).BeginInit();
 			UninstallTabPage.SuspendLayout();
 			advancedTabPage.SuspendLayout();
 			SuspendLayout();
@@ -112,6 +113,7 @@ namespace NewFile__ {
 			// 
 			// MainWindowTabPage
 			// 
+			MainWindowTabPage.Controls.Add(main_useNoneTitleBar);
 			MainWindowTabPage.Controls.Add(main_useNoTextStyle);
 			MainWindowTabPage.Controls.Add(main_LoseClose);
 			MainWindowTabPage.Controls.Add(useNoButtonStyle);
@@ -119,23 +121,32 @@ namespace NewFile__ {
 			MainWindowTabPage.Name = "MainWindowTabPage";
 			MainWindowTabPage.UseVisualStyleBackColor = true;
 			// 
+			// main_useNoneTitleBar
+			// 
+			resources.ApplyResources(main_useNoneTitleBar, "main_useNoneTitleBar");
+			main_useNoneTitleBar.Name = "main_useNoneTitleBar";
+			main_useNoneTitleBar.UseVisualStyleBackColor = true;
+			// 
 			// main_useNoTextStyle
 			// 
 			resources.ApplyResources(main_useNoTextStyle, "main_useNoTextStyle");
 			main_useNoTextStyle.Name = "main_useNoTextStyle";
 			main_useNoTextStyle.UseVisualStyleBackColor = true;
+			main_useNoTextStyle.CheckedChanged += main_useNoTextStyle_CheckedChanged;
 			// 
 			// main_LoseClose
 			// 
 			resources.ApplyResources(main_LoseClose, "main_LoseClose");
 			main_LoseClose.Name = "main_LoseClose";
 			main_LoseClose.UseVisualStyleBackColor = true;
+			main_LoseClose.Leave += main_LoseClose_Leave;
 			// 
 			// useNoButtonStyle
 			// 
 			resources.ApplyResources(useNoButtonStyle, "useNoButtonStyle");
 			useNoButtonStyle.Name = "useNoButtonStyle";
 			useNoButtonStyle.UseVisualStyleBackColor = true;
+			useNoButtonStyle.CheckedChanged += useNoButtonStyle_CheckedChanged;
 			// 
 			// menuTabPage
 			// 
@@ -386,7 +397,7 @@ namespace NewFile__ {
 			// 
 			// HistoryTabPage
 			// 
-			HistoryTabPage.Controls.Add(numericUpDown1);
+			HistoryTabPage.Controls.Add(history_max_numSel);
 			HistoryTabPage.Controls.Add(label11);
 			HistoryTabPage.Controls.Add(button1);
 			HistoryTabPage.Controls.Add(history_useExtensionHistory);
@@ -394,11 +405,11 @@ namespace NewFile__ {
 			HistoryTabPage.Name = "HistoryTabPage";
 			HistoryTabPage.UseVisualStyleBackColor = true;
 			// 
-			// numericUpDown1
+			// history_max_numSel
 			// 
-			resources.ApplyResources(numericUpDown1, "numericUpDown1");
-			numericUpDown1.Name = "numericUpDown1";
-			numericUpDown1.Value = new decimal(new int[] { 30, 0, 0, 0 });
+			resources.ApplyResources(history_max_numSel, "history_max_numSel");
+			history_max_numSel.Name = "history_max_numSel";
+			history_max_numSel.Value = new decimal(new int[] { 30, 0, 0, 0 });
 			// 
 			// label11
 			// 
@@ -410,6 +421,7 @@ namespace NewFile__ {
 			resources.ApplyResources(button1, "button1");
 			button1.Name = "button1";
 			button1.UseVisualStyleBackColor = true;
+			button1.Click += button1_Click;
 			// 
 			// history_useExtensionHistory
 			// 
@@ -534,7 +546,7 @@ namespace NewFile__ {
 			((System.ComponentModel.ISupportInitialize)menu_add_iconBox).EndInit();
 			HistoryTabPage.ResumeLayout(false);
 			HistoryTabPage.PerformLayout();
-			((System.ComponentModel.ISupportInitialize)numericUpDown1).EndInit();
+			((System.ComponentModel.ISupportInitialize)history_max_numSel).EndInit();
 			UninstallTabPage.ResumeLayout(false);
 			UninstallTabPage.PerformLayout();
 			advancedTabPage.ResumeLayout(false);
@@ -596,10 +608,11 @@ namespace NewFile__ {
 		private Button button1;
 		private Button helpButton;
 		private CheckBox main_useNoTextStyle;
-		private NumericUpDown numericUpDown1;
+		private NumericUpDown history_max_numSel;
 		private Label label11;
 		private TabPage advancedTabPage;
 		private Label label12;
 		private Button button3;
+		private CheckBox main_useNoneTitleBar;
 	}
 }

@@ -118,10 +118,37 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <assembly alias="mscorlib" name="mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
-  <data name="main_useNoTextStyle.AutoSize" type="System.Boolean, mscorlib">
+  <data name="main_useNoneTitleBar.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <data name="main_useNoneTitleBar.Location" type="System.Drawing.Point, System.Drawing">
+    <value>16, 91</value>
+  </data>
+  <data name="main_useNoneTitleBar.Size" type="System.Drawing.Size, System.Drawing">
+    <value>137, 21</value>
+  </data>
+  <data name="main_useNoneTitleBar.TabIndex" type="System.Int32, mscorlib">
+    <value>3</value>
+  </data>
+  <data name="main_useNoneTitleBar.Text" xml:space="preserve">
+    <value>Use None Title &amp;Bar</value>
+  </data>
+  <data name="&gt;&gt;main_useNoneTitleBar.Name" xml:space="preserve">
+    <value>main_useNoneTitleBar</value>
+  </data>
+  <data name="&gt;&gt;main_useNoneTitleBar.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;main_useNoneTitleBar.Parent" xml:space="preserve">
+    <value>MainWindowTabPage</value>
+  </data>
+  <data name="&gt;&gt;main_useNoneTitleBar.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="main_useNoTextStyle.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
   <data name="main_useNoTextStyle.Location" type="System.Drawing.Point, System.Drawing">
     <value>16, 37</value>
   </data>
@@ -144,7 +171,7 @@
     <value>MainWindowTabPage</value>
   </data>
   <data name="&gt;&gt;main_useNoTextStyle.ZOrder" xml:space="preserve">
-    <value>0</value>
+    <value>1</value>
   </data>
   <data name="main_LoseClose.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -171,7 +198,7 @@
     <value>MainWindowTabPage</value>
   </data>
   <data name="&gt;&gt;main_LoseClose.ZOrder" xml:space="preserve">
-    <value>1</value>
+    <value>2</value>
   </data>
   <data name="useNoButtonStyle.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -198,7 +225,7 @@
     <value>MainWindowTabPage</value>
   </data>
   <data name="&gt;&gt;useNoButtonStyle.ZOrder" xml:space="preserve">
-    <value>2</value>
+    <value>3</value>
   </data>
   <data name="MainWindowTabPage.Location" type="System.Drawing.Point, System.Drawing">
     <value>4, 26</value>
@@ -1136,28 +1163,28 @@ by default, the menu does not have an icon, click Select to set an icon.
   <data name="&gt;&gt;menuTabPage.ZOrder" xml:space="preserve">
     <value>1</value>
   </data>
-  <data name="numericUpDown1.Enabled" type="System.Boolean, mscorlib">
+  <data name="history_max_numSel.Enabled" type="System.Boolean, mscorlib">
     <value>False</value>
   </data>
-  <data name="numericUpDown1.Location" type="System.Drawing.Point, System.Drawing">
+  <data name="history_max_numSel.Location" type="System.Drawing.Point, System.Drawing">
     <value>55, 42</value>
   </data>
-  <data name="numericUpDown1.Size" type="System.Drawing.Size, System.Drawing">
+  <data name="history_max_numSel.Size" type="System.Drawing.Size, System.Drawing">
     <value>108, 23</value>
   </data>
-  <data name="numericUpDown1.TabIndex" type="System.Int32, mscorlib">
+  <data name="history_max_numSel.TabIndex" type="System.Int32, mscorlib">
     <value>6</value>
   </data>
-  <data name="&gt;&gt;numericUpDown1.Name" xml:space="preserve">
-    <value>numericUpDown1</value>
+  <data name="&gt;&gt;history_max_numSel.Name" xml:space="preserve">
+    <value>history_max_numSel</value>
   </data>
-  <data name="&gt;&gt;numericUpDown1.Type" xml:space="preserve">
+  <data name="&gt;&gt;history_max_numSel.Type" xml:space="preserve">
     <value>System.Windows.Forms.NumericUpDown, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="&gt;&gt;numericUpDown1.Parent" xml:space="preserve">
+  <data name="&gt;&gt;history_max_numSel.Parent" xml:space="preserve">
     <value>HistoryTabPage</value>
   </data>
-  <data name="&gt;&gt;numericUpDown1.ZOrder" xml:space="preserve">
+  <data name="&gt;&gt;history_max_numSel.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
   <data name="label11.AutoSize" type="System.Boolean, mscorlib">

@@ -7,8 +7,10 @@
     <Nullable>enable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
     <IgnoreMarkOfTheWebOnResources>true</IgnoreMarkOfTheWebOnResources>
+	<IgnoreMarkOfTheWebOnResources>true</IgnoreMarkOfTheWebOnResources>
     <GenerateResourceUsePreserializedResources>true</GenerateResourceUsePreserializedResources>
     <GenerateResourceNeverLockTypeAssemblies>true</GenerateResourceNeverLockTypeAssemblies>
+    <GenerateResourceUsePreserializedResources>true</GenerateResourceUsePreserializedResources>
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
