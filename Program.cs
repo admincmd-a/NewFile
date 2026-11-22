@@ -25,7 +25,8 @@ namespace NewFile__ {
 			// 设置自动颜色格式
 			Application.SetColorMode(SystemColorMode.System);
 			if (args.Length > 0) {
-				Application.Run(new newFile());
+				//Application.Run(new newFile());
+				Environment.ExitCode = newFile.Run(args);
 			} else {
 				Application.Run(new configWindow());
 			}

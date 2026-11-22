@@ -1,7 +1,12 @@
 using Microsoft.Win32;
 using System.Diagnostics;
+using System.Drawing;
+using System.Runtime.InteropServices;
+using System.Windows.Forms;
 using static System.Net.Mime.MediaTypeNames;
 using static System.Runtime.InteropServices.JavaScript.JSType;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.Button;
 
 namespace NewFile__ {
 
@@ -23,41 +28,14 @@ namespace NewFile__ {
 		/// 读取注册表中的历史记录
 		/// </summary>
 
-		const string programPath = @"Software\xyz.admincmd.newfile";
-		const string historyKey = "NewFileHistory";
-		const char historyValueSplitChar = '\u007C'; // U+007C 竖线 "|" ，选择为非法文件名字符防止用户命名受干扰
+		internal const string PROGRAM_PATH = @"Software\xyz.admincmd.newfile";
+		internal const string HISTORY_KEY = "NewFileHistory";
+		internal const string ENABLE_HISTORY_KEY = "history_useExtensionHistory";
+		internal const char HISTORY_VALUE_SPLIT_CHAR = '\u007C'; // U+007C 竖线 "|" ，选择为非法文件名字符防止用户命名受干扰
 
 		string path = @"";
 		char[] invalidChars = Path.GetInvalidFileNameChars(); // 取到非法字符
 
-		void SetRegistryHistory(string[] history) {
-			using RegistryKey key = Registry.CurrentUser.CreateSubKey(programPath);
-			if (key != null) {
-				try {
-					key.SetValue(historyKey, string.Join(historyValueSplitChar.ToString(), history));
-				} catch (Exception error) {
-					showError("Write Register Error", "Unknown" + error.ToString());
-				}
-			}
-		}
-
-		string[] GetRegistryHistory() {
-			using RegistryKey? key = Registry.CurrentUser.OpenSubKey(programPath);
-			if (key != null) {
-				try {
-					string? value = key.GetValue(historyKey) as string;
-					if (string.IsNullOrEmpty(value)) return [];
-					string[] keyValue = (value).Split(historyValueSplitChar);
-
-					return keyValue;
-				} catch (Exception error) {
-					showError("Read Register Error", "Unknown" + error.ToString());
-					return [];
-				}
-			} else {
-				return [];
-			}
-		}
 
 
 		/// <summary>
@@ -65,35 +43,49 @@ namespace NewFile__ {
 		/// </summary>
 
 		public newFile() {
+			//this.ImeMode = ImeMode.Disable; // 禁用输入法，
 			InitializeComponent();
+
+			fileNameComboBox.Focus();
+
+			Point mousePos = Cursor.Position;
+			int x = mousePos.X;
+			int y = mousePos.Y;
+
+			Location = new Point(x - (this.Width / 3), y - (this.Height / 3));
+
+			using RegistryKey? key = Registry.CurrentUser.OpenSubKey(newFile.PROGRAM_PATH);
+			if (key == null) return;
+
+			// 请勿改动此处顺序，否则会引起奇奇怪怪的 UI 问题（包括但不限于：OnlyText, OnlyTitleBar, NoWindow, ??）
+
+			if (getCheckBoxValue(key, "main_useNoneTitleBar")) {
+				FormBorderStyle = FormBorderStyle.None;
+			}
+
+			if (getCheckBoxValue(key, "useNoButtonStyle")) {
+				Height = okButton.Top;
+			}
+
+			if (getCheckBoxValue(key, "main_useNoTextStyle")) {
+				label1.Visible = false; // 找不到窗口首先请注释这两个
+				TransparencyKey = BackColor; // 就算不慎露出马脚，也把他弄成透明的
+
+				fileNameComboBox.Location = new Point(0, 0);
+
+				Width = fileNameComboBox.Width;
+				Height = fileNameComboBox.Height;
+				MinimumSize = new Size(Width, Height);
+			}
+		}
+
+		static bool getCheckBoxValue(RegistryKey key, string name) {
+			object? value = key.GetValue(name);
+			return value is int intValue && intValue != 0;
 		}
 
 		private void newFile_Load(object sender, EventArgs e) {
-			string[] arguments = Environment.GetCommandLineArgs(); // 由于输入路径是有引号包裹的，此处默认第一个参数就是路径
 
-			// 关于数组越界的问题，由于 Main(...) 创建这个窗口就一定会有一个以上的参数，所以 1 位置是一定有参数的
-			string filePathInArg = arguments[1]; // Explorer.exe 传入的原始位置
-
-			if (Directory.Exists(filePathInArg)) {
-				// 符合目录路径，它是从目录背景菜单传入的
-				path = filePathInArg;
-			} else if (File.Exists(filePathInArg)) {
-				// 符合文件路径，它是从新建菜单传入的
-
-				// 删除最后一个斜杠后面的内容，即删除文件名 *\[...]
-				path = Path.GetDirectoryName(filePathInArg) ?? string.Empty;
-			} else {
-				_ = TaskDialog.ShowDialog(
-						this,
-						new TaskDialogPage() {
-							Caption = "NewFile++",
-							Heading = "Path Error",
-							Text = "Unkown Path: " + filePathInArg,
-							Icon = TaskDialogIcon.Error,
-						}
-					);
-				this.Close();
-			}
 		}
 
 		private void okButton_Click(object sender, EventArgs e) {
@@ -342,6 +334,58 @@ namespace NewFile__ {
 				  }
 			);
 			this.Close();
+		}
+
+
+		private void newFile_Shown(object sender, EventArgs e) {
+			// 由于输入路径是有引号包裹的，此处默认第一个参数就是路径
+			//this.Close();return;
+			// 关于数组越界的问题，由于 Main(...) 创建这个窗口就一定会有一个以上的参数，所以 1 位置是一定有参数的
+			string filePathInArg = Environment.GetCommandLineArgs()[1]; // Explorer.exe 传入的原始位置
+
+			if (Directory.Exists(filePathInArg)) {
+				// 符合目录路径，它是从目录背景菜单传入的
+				path = filePathInArg;
+			} else if (File.Exists(filePathInArg)) {
+				// 符合文件路径，它是从新建菜单传入的
+
+				// 删除最后一个斜杠后面的内容，即删除文件名 *\[...]
+				path = Path.GetDirectoryName(filePathInArg) ?? string.Empty;
+			} else {
+				_ = TaskDialog.ShowDialog(
+						this,
+						new TaskDialogPage() {
+							Caption = "NewFile++",
+							Heading = "Path Error",
+							Text = "Unkown Path: " + filePathInArg,
+							Icon = TaskDialogIcon.Error,
+						}
+					);
+				this.Close();
+			}
+
+		}
+
+
+		private void newFile_Deactivate(object sender, EventArgs e) {
+			using RegistryKey? key = Registry.CurrentUser.OpenSubKey(newFile.PROGRAM_PATH);
+			if (key == null) return;
+
+			if (getCheckBoxValue(key, "main_LoseClose")) {
+				this.Close();
+			}
+		}
+
+		private void fileNameComboBox_SelectedIndexChanged(object sender, EventArgs e) {
+			string text = fileNameComboBox.Text;
+
+			okButton.Enabled = !string.IsNullOrWhiteSpace(text);
+		}
+
+
+
+		private void fileNameComboBox_TextUpdate(object sender, EventArgs e) {
+			fileNameComboBox_SelectedIndexChanged(sender, e);
 		}
 	}
 }
