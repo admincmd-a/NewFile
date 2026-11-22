@@ -30,7 +30,6 @@ namespace NewFile__ {
 		const string CommandValue = "Command";
 		const string IconPathValue = "IconPath";
 		const string FriendlyTypeName = "FriendlyTypeName";
-		const string HISTORY_MAX_ITEM_KEY = "history_max";
 
 
 		// 界面上选择的图标位置，空字符串表示未选择（默认没有图标）
@@ -54,7 +53,6 @@ namespace NewFile__ {
 				saveMainWindowConfig();
 				saveDirBackMenuConfig();
 				saveAddMenuConfig();
-				saveHistoryConfig();
 				return true;
 			} catch (Exception error) {
 				_ = TaskDialog.ShowDialog(
@@ -70,10 +68,10 @@ namespace NewFile__ {
 			}
 
 			/// <summary>
-			/// MainWindowPage：三个 CheckBox 以控件名存入 programPath，FALSE = 0，TRUE = 1。
+			/// MainWindowPage：三个 CheckBox 以控件名存入 PROGRAM_PATH，FALSE = 0，TRUE = 1。
 			/// </summary>
 			void saveMainWindowConfig() {
-				using RegistryKey key = Registry.CurrentUser.CreateSubKey(newFile.programPath);
+				using RegistryKey key = Registry.CurrentUser.CreateSubKey(newFile.PROGRAM_PATH);
 				setCheckBoxValue(key, main_useNoTextStyle);
 				setCheckBoxValue(key, main_LoseClose);
 				setCheckBoxValue(key, useNoButtonStyle);
@@ -117,7 +115,7 @@ namespace NewFile__ {
 
 				// 写位置参数
 				string placeStr = string.Empty;
-				switch (menu_dirBack_placeCombo.TabIndex) {
+				switch (menu_dirBack_placeCombo.SelectedIndex) {
 					case 0:
 						placeStr = "bottom";
 						break;
@@ -180,12 +178,6 @@ namespace NewFile__ {
 					Registry.ClassesRoot.DeleteSubKeyTree(extension + @"\" + ShellNewSubKey, throwOnMissingSubKey: false);
 				}
 			}
-
-			void saveHistoryConfig() {
-				using RegistryKey key = Registry.CurrentUser.CreateSubKey(newFile.programPath);
-				setCheckBoxValue(key, history_useExtensionHistory);
-				key.SetValue(HISTORY_MAX_ITEM_KEY, history_max_numSel);
-			}
 		}
 
 
@@ -198,7 +190,6 @@ namespace NewFile__ {
 				readMainWindowConfig();
 				readDirBackMenuConfig();
 				readAddMenuConfig();
-				readHistoryConfig();
 				return true;
 			} catch (Exception error) {
 				_ = TaskDialog.ShowDialog(
@@ -215,7 +206,7 @@ namespace NewFile__ {
 
 			// 三个 CheckBox
 			void readMainWindowConfig() {
-				using RegistryKey? key = Registry.CurrentUser.OpenSubKey(newFile.programPath);
+				using RegistryKey? key = Registry.CurrentUser.OpenSubKey(newFile.PROGRAM_PATH);
 				if (key == null) return;
 
 				readCheckBoxValue(key, main_useNoTextStyle);
@@ -245,10 +236,10 @@ namespace NewFile__ {
 				menu_dirBack_icon_useUAC.Checked = key.GetValue(HasLuaShield) != null;
 
 				string? position = key.GetValue(PositionValue) as string;
-				menu_dirBack_placeCombo.Text = position switch {
-					"top" => "Top",
-					"bottom" => "Bottom",
-					_ => "Default(Default)",
+				menu_dirBack_placeCombo.SelectedIndex = position switch {
+					"top" => 1,
+					"bottom" => 0,
+					_ => 2,
 				};
 			}
 
@@ -269,14 +260,6 @@ namespace NewFile__ {
 					using RegistryKey? typeNameKey = Registry.ClassesRoot.OpenSubKey(typeName);
 					menu_add_friendlyTypeName.Text = typeNameKey?.GetValue(FriendlyTypeName) as string ?? string.Empty;
 				}
-			}
-
-			void readHistoryConfig() {
-				using RegistryKey key = Registry.CurrentUser.CreateSubKey(newFile.programPath);
-				readCheckBoxValue(key, history_useExtensionHistory);
-
-
-				history_max_numSel.Value = int.Parse(key?.GetValue(HISTORY_MAX_ITEM_KEY) as string ?? string.Empty);
 			}
 		}
 
@@ -444,7 +427,7 @@ namespace NewFile__ {
 		}
 
 		private void button3_Click(object sender, EventArgs e) {
-			startRegistryEditor(@"HKEY_CURRENT_USER\" + newFile.programPath);
+			startRegistryEditor(@"HKEY_CURRENT_USER\" + newFile.PROGRAM_PATH);
 		}
 
 		private void main_LoseClose_Leave(object sender, EventArgs e) {
@@ -469,10 +452,10 @@ namespace NewFile__ {
 		}
 
 		private void button1_Click(object sender, EventArgs e) {
-			using RegistryKey key = Registry.CurrentUser.CreateSubKey(newFile.programPath);
+			using RegistryKey key = Registry.CurrentUser.CreateSubKey(newFile.PROGRAM_PATH);
 			if (key != null) {
 				try {
-					key.SetValue(newFile.historyKey, string.Join(newFile.historyValueSplitChar.ToString(), ""));
+					key.SetValue(newFile.HISTORY_KEY, string.Join(newFile.HISTORY_VALUE_SPLIT_CHAR.ToString(), ""));
 				} catch (Exception error) {
 					showError("Write Register Error", "Unknown" + error.ToString());
 				}
