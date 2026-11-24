@@ -25,8 +25,8 @@ namespace NewFile__ {
 		const string SOFTWARE_DATA_FILE = "software.json";
 		// 译者名单文件放在程序目录下，内容为一个 JSON 数组。
 		const string TRANSLATOR_DATA_FILE = "translator.json";
-		// 感谢名单文件放在程序目录下，内容为 RTF 文档。
 		const string THANKS_RTF_FILE = "thanks.rtf";
+		const string AUTHOR_TALK_RTF_FILE = "talk.rtf";
 		const int MAX_TAB_PAGES = 10;
 
 		private readonly List<SoftwareInfo> softwareList = new List<SoftwareInfo>();
@@ -71,7 +71,8 @@ namespace NewFile__ {
 			base.OnLoad(e);
 			LoadSoftwareList();
 			LoadTranslatorList();
-			LoadThanksDocument();
+			LoadThanksDocument(THANKS_RTF_FILE, thanks_rtfBox);
+			LoadThanksDocument(AUTHOR_TALK_RTF_FILE, other_authorTalk_richTextBox);
 		}
 
 		#region 第三方软件列表 UI 逻辑
@@ -317,25 +318,25 @@ namespace NewFile__ {
 		}
 		#endregion
 
-		#region 感谢名单的加载
+		#region RTF 加载
 		/// <summary>
-		/// 从程序目录读取 thanks.rtf，并按 RTF 格式显示到 thanks_rtfBox。
+		/// 从程序目录读取
 		/// </summary>
-		private void LoadThanksDocument() {
-			string path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, THANKS_RTF_FILE);
+		private void LoadThanksDocument(string file_path, RichTextBox box) {
+			string path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, file_path);
 
 			if (!File.Exists(path)) {
-				thanks_rtfBox.Clear();
+				box.Clear();
 				MessageBox.Show(this, FormatString("about.thanksList.fileNotFound", path),
 					GetString("about.thanksList.readFailed"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
 				return;
 			}
 
-			// 复用 RTF 页的加载逻辑：非法 RTF 退化为纯文本，读取失败时在框内显示错误说明。
-			LoadRTFDocument(thanks_rtfBox, new SubTabInfo {
+			// 复用加载逻辑
+			LoadRTFDocument(box, new SubTabInfo {
 				Title = GetString("about.thanksList.title"),
 				Type = SubTabPageType.RTF.ToString(),
-				FilePath = THANKS_RTF_FILE
+				FilePath = file_path
 			});
 		}
 		#endregion
