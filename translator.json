@@ -1,0 +1,18 @@
+[
+	{
+		"LanguageName": "简体中文",
+		"LanguageClass": "zh-CN",
+		"Translators": [
+			{
+				"name": "Admincmd",
+				"tabs": [
+					{
+						"title": "简介",
+						"type": "text",
+						"content": "你好，我是星野梦，负责 NewFile 的简体中文翻译。\r\n\r\n这是我参与翻译的第一个版本，主要处理界面文本、提示信息和关于页面。\r\n\r\n如果你在翻译中发现错别字、语气不统一或术语前后不一致，欢迎通过项目主页提交反馈。"
+					}
+				]
+			}
+		]
+	}
+]
