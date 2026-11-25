@@ -1,11 +1,11 @@
+using Microsoft.Win32;
 using System;
 using System.ComponentModel;
 using System.Diagnostics;
+using System.Globalization;
 using System.IO;
-using System.Resources;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
-using Microsoft.Win32;
 
 namespace NewFile__ {
 
@@ -46,6 +46,7 @@ namespace NewFile__ {
 
 		#region 布局 / 控件常量
 
+		// 类名 AND 标题
 		private const string WindowClassName = "NewFile__.newFile.NativeWindow";
 		private const string WindowTitle = "NewFile++";
 
@@ -53,17 +54,20 @@ namespace NewFile__ {
 		private const int BaseClientWidth = 412;
 		private const int BaseClientHeight = 106;
 
+		// 标签的几何属性
 		private const int LabelX = 10;
 		private const int LabelY = 8;
 		private const int LabelWidth = 356;
 		private const int LabelHeight = 34;
 
+		// 输入框的几何属性
 		private const int ComboX = 12;
 		private const int ComboY = 45;
 		private const int ComboWidth = 386;
 		private const int ComboClosedHeight = 25;
 		private const int ComboDropHeight = 200;
 
+		// 按钮的几何属性逻辑，共享 Y 坐标
 		private const int ButtonY = 76;
 		private const int ButtonWidth = 73;
 		private const int ButtonHeight = 23;
@@ -538,7 +542,7 @@ namespace NewFile__ {
 				return true;
 			}
 
-			if (Path.Exists(Path.GetDirectoryName(filePathInArg))) {
+			if (Path.Exists(Path.GetDirectoryName(filePathInArg))) { // CHECK 菜单执行位置是否存在
 				// 从新建菜单传入，去掉文件名
 				basePath = Path.GetDirectoryName(filePathInArg) ?? string.Empty;
 				return true;
@@ -714,24 +718,9 @@ namespace NewFile__ {
 		/// label1 保持本地化；找不到资源时使用英文默认值。
 		/// </summary>
 		private static string LoadLabelText() {
-			string[] preferredBaseNames = {
-				"NewFile__.newFile",
-				"NewFile__.Form1",
-			};
-
-			foreach (string baseName in preferredBaseNames) {
-				if (TryGetLabelText(baseName, out string text)) return NormalizeLineEndings(text);
-			}
-
-			// 资源逻辑名未知时，扫描程序集中的 .resources
-			var assembly = typeof(newFile).Assembly;
-			foreach (string resourceName in assembly.GetManifestResourceNames()) {
-				if (!resourceName.EndsWith(".resources", StringComparison.OrdinalIgnoreCase)) continue;
-				string baseName = resourceName.Substring(0, resourceName.Length - ".resources".Length);
-				if (TryGetLabelText(baseName, out string text)) return NormalizeLineEndings(text);
-			}
-
-			return DefaultLabelText;
+			// 中性资源 newFile.resx 里的 labelText 故意留空，此时退回英文默认值。
+			string text = newFileStrings.labelText;
+			return string.IsNullOrWhiteSpace(text) ? DefaultLabelText : NormalizeLineEndings(text);
 		}
 
 		/// <summary>
@@ -739,19 +728,6 @@ namespace NewFile__ {
 		/// </summary>
 		private static string NormalizeLineEndings(string text) {
 			return text.Replace("\r\n", "\n").Replace('\r', '\n').Replace("\n", "\r\n");
-		}
-
-		private static bool TryGetLabelText(string baseName, out string text) {
-			text = string.Empty;
-			try {
-				ResourceManager manager = new ResourceManager(baseName, typeof(newFile).Assembly);
-				string? value = manager.GetString("label1.Text");
-				if (string.IsNullOrEmpty(value)) return false;
-				text = value;
-				return true;
-			} catch {
-				return false;
-			}
 		}
 
 		#endregion
@@ -764,6 +740,7 @@ namespace NewFile__ {
 				return DefWindowProcW(hWnd, msg, wParam, lParam);
 			}
 
+			// 接收窗口消息
 			switch (msg) {
 				case WM_COMMAND:
 					return self.HandleCommand(wParam);
@@ -794,6 +771,11 @@ namespace NewFile__ {
 			return DefWindowProcW(hWnd, msg, wParam, lParam);
 		}
 
+		/// <summary>
+		/// 处理句柄
+		/// </summary>
+		/// <param name="wParam"></param>
+		/// <returns></returns>
 		private IntPtr HandleCommand(IntPtr wParam) {
 			int id = LoWord(wParam);
 			int notification = HiWord(wParam);
@@ -855,6 +837,9 @@ namespace NewFile__ {
 			_fontOwned = false;
 		}
 
+		/// <summary>
+		/// 关闭窗口
+		/// </summary>
 		private void Close() {
 			if (_destroyed) return;
 			IntPtr hwnd = _hwnd;
@@ -925,12 +910,13 @@ namespace NewFile__ {
 				if (string.IsNullOrWhiteSpace(targetName)) return;
 
 				// 输入中的 \ 视为目录分隔符，统一改为 / 以便创建多级目录；删掉前导斜杠
+				// 方便某些用户记不住斜杠方向，比如我这个傻子
 				targetName = targetName.Replace('/', '\\').TrimStart('\\');
 				string inputPath = Path.GetFullPath(Path.Combine(_basePath, targetName));
 
 				if (!CheckInvalidChars(targetName)) {
 					ShowErrorDialog(
-						"There are illegal characters in the file name or directory name.",
+						newFileStrings.error_PathInvalidChars,
 						inputPath);
 					return;
 				}
@@ -942,7 +928,7 @@ namespace NewFile__ {
 				if (!string.IsNullOrWhiteSpace(directoryPath)) {
 					Directory.CreateDirectory(directoryPath);
 				} else {
-					ShowErrorDialog("Unknown Path", "Unknown Directory Path" + directoryPath);
+					ShowErrorDialog(newFileStrings.error_pathIsNullOrWhite_title, string.Format(CultureInfo.CurrentCulture, newFileStrings.error_pathIsNullOrWhite_content, directoryPath));
 					Close();
 					return;
 				}
@@ -959,10 +945,6 @@ namespace NewFile__ {
 
 				newFileShellNew shellNew = GetShellNewKind(shellNewKey);
 				switch (shellNew) {
-					case newFileShellNew.NullFile:
-					case newFileShellNew.Null:
-						using (File.Create(inputPath)) { }
-						break;
 					case newFileShellNew.Command:
 						RunShellNewCommand(shellNewKey!, inputPath);
 						break;
@@ -972,18 +954,23 @@ namespace NewFile__ {
 					case newFileShellNew.Data:
 						WriteShellNewData(shellNewKey!, inputPath);
 						break;
+					case newFileShellNew.NullFile:
+					case newFileShellNew.Null:
+						using (File.Create(inputPath)) { }
+						break;
 				}
 
 				Close();
 			} catch (Exception error) {
-				ShowErrorDialog("Create File Error", error.Message);
+				ShowErrorDialog(newFileStrings.error_exceptionError_title, error.Message);
 			}
 		}
 
 		private void ShowErrorDialog(string heading, string text) {
 			_inModal = true;
 			try {
-				MessageBoxW(_hwnd, heading + "\r\n\r\n" + text, WindowTitle, MB_OK | MB_ICONERROR);
+				showError(heading, text);
+				//MessageBoxW(_hwnd, heading + "\r\n\r\n" + text, WindowTitle, MB_OK | MB_ICONERROR);
 			} finally {
 				_inModal = false;
 			}
@@ -997,6 +984,7 @@ namespace NewFile__ {
 
 			string targetName = str.Replace('/', '\\');
 			string[] nameParts = targetName.Split('\\', StringSplitOptions.RemoveEmptyEntries);
+			// 拆分检查，避免受到路径的斜杠
 
 			foreach (string namePart in nameParts) {
 				foreach (char invalidChar in s_invalidFileNameChars) {
@@ -1022,10 +1010,10 @@ namespace NewFile__ {
 				return newFileShellNew.Null;
 			}
 
-			if (HasValue(valueNames, "NullFile")) return newFileShellNew.NullFile;
 			if (HasValue(valueNames, "Command")) return newFileShellNew.Command;
 			if (HasValue(valueNames, "FileName")) return newFileShellNew.FileName;
 			if (HasValue(valueNames, "Data")) return newFileShellNew.Data;
+			if (HasValue(valueNames, "NullFile")) return newFileShellNew.NullFile;
 
 			return newFileShellNew.Null;
 		}
@@ -1039,6 +1027,7 @@ namespace NewFile__ {
 
 		/// <summary>
 		/// Command：执行注册表中的命令，并把 inputPath 作为 %1 传入。
+		/// 此函数抛出错误，务必调用时注意处理
 		/// </summary>
 		private static void RunShellNewCommand(RegistryKey shellNewKey, string inputPath) {
 			string? command = shellNewKey.GetValue("Command") as string;
@@ -1097,6 +1086,7 @@ namespace NewFile__ {
 
 		/// <summary>
 		/// FileName：从注册表指定的文件复制出目标文件。
+		/// 此函数抛出错误，务必调用时注意处理
 		/// </summary>
 		private static void CopyShellNewFile(RegistryKey shellNewKey, string inputPath) {
 			string? sourcePath = shellNewKey.GetValue("FileName") as string;
@@ -1114,6 +1104,7 @@ namespace NewFile__ {
 
 		/// <summary>
 		/// Data：把注册表中的二进制数据写入目标文件。
+		/// 此函数抛出错误，务必调用时注意处理
 		/// </summary>
 		private static void WriteShellNewData(RegistryKey shellNewKey, string inputPath) {
 			object? data = shellNewKey.GetValue("Data");
@@ -1126,6 +1117,21 @@ namespace NewFile__ {
 			}
 		}
 
+		#endregion
+
+		#region 显示错误
+		private void showError(string head, string text) {
+			_ = TaskDialog.ShowDialog(
+				 IntPtr.Zero,
+				  new TaskDialogPage() {
+					  Caption = "NewFile++",
+					  Heading = head,
+					  Text = text,
+					  Icon = TaskDialogIcon.Error,
+				  }
+			);
+			this.Close();
+		}
 		#endregion
 	}
 }

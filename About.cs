@@ -33,7 +33,7 @@ namespace NewFile__ {
 		private readonly List<TranslatorTabLanguageList> translatorList = new List<TranslatorTabLanguageList>();
 		private string currentSoftwareUrl = string.Empty;
 
-		// 中性资源文件 Resource.resx 中的 en-US 文本；其他语言通过附属程序集覆盖。
+		#region 国际化
 		private static readonly ResourceManager StringResources =
 			new ResourceManager(typeof(About).Namespace + ".Resource", typeof(About).Assembly);
 
@@ -45,6 +45,7 @@ namespace NewFile__ {
 		private static string FormatString(string name, params object[] args) {
 			return string.Format(CultureInfo.CurrentCulture, GetString(name), args);
 		}
+		#endregion
 
 		public About() {
 			InitializeComponent();
