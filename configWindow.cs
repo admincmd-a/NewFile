@@ -474,5 +474,13 @@ namespace NewFile__ {
 			);
 			this.Close();
 		}
+
+		private void aboutButton_Click(object sender, EventArgs e) {
+			new About().ShowDialog();
+		}
+
+		private void aboutButton_Click_1(object sender, EventArgs e) {
+			aboutButton_Click(sender, e);
+		}
 	}
 }

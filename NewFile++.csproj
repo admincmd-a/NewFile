@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
@@ -22,6 +22,16 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!--
+      newFile.resx 仍作为嵌入资源编译（资源名 NewFile__.newFile），
+      但不再由 ResXFileCodeGenerator 生成强类型类。否则生成的类会叫 newFile，
+      与 newFile.cs 里的窗体类重名（CS0101）。
+      对应的强类型包装类见 newFile.Designer.cs，类名 newFileStrings。
+    -->
+    <EmbeddedResource Update="newFile.resx">
+      <Generator></Generator>
+      <LastGenOutput></LastGenOutput>
+    </EmbeddedResource>
     <Compile Update="Properties\Resources.Designer.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>

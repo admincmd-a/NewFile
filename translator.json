@@ -7,9 +7,35 @@
 				"name": "Admincmd",
 				"tabs": [
 					{
-						"title": "简介",
+						"title": "Note",
 						"type": "text",
-						"content": "你好，我是星野梦，负责 NewFile 的简体中文翻译。\r\n\r\n这是我参与翻译的第一个版本，主要处理界面文本、提示信息和关于页面。\r\n\r\n如果你在翻译中发现错别字、语气不统一或术语前后不一致，欢迎通过项目主页提交反馈。"
+						"content": "en-US:\r\nThe text below is translated by machine or AI.\r\n\r\nThe original developer and the original text writer of the interface language, please refer to the language for translation.\r\n\r\n\r\nzh-CN: \r\n\r\n原始开发者，也是界面语言的原始文本撰写者，翻译请参考该语言。"
+					}
+				]
+			}
+		]
+	},
+	{
+		"LanguageName": "Neutral language",
+		"LanguageClass": "None",
+		"Translators": [
+			{
+				"name": "Admincmd",
+				"tabs": [
+					{
+						"title": "Note",
+						"type": "text",
+						"content": "The text below is translated by machine or AI.\r\n\r\nNote: Do not use neutral language text as a translation reference text, and the neutral text is machine-translated and may have shifted.\r\nFor the translation of the reference text, please refer to the Chinese (Simplified) (zh-CN)."
+					}
+				]
+			},
+			{
+				"name": "Firefox",
+				"tabs": [
+					{
+						"title": "Note",
+						"type": "text",
+						"content": "The text below is translated by machine or AI.\r\n\r\nPractical execution tools for machine translation."
 					}
 				]
 			}
