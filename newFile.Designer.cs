@@ -109,5 +109,12 @@ namespace NewFile__ {
                 return ResourceManager.GetString("labelText", resourceCulture);
             }
         }
-    }
+
+        internal static string warn_fileExists {
+            get {
+				return ResourceManager.GetString("warn_fileExists", resourceCulture);
+			}
+        }
+
+	}
 }

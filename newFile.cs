@@ -6,6 +6,7 @@ using System.Globalization;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace NewFile__ {
 
@@ -43,6 +44,7 @@ namespace NewFile__ {
 		internal const string HISTORY_KEY = "NewFileHistory";
 		internal const string ENABLE_HISTORY_KEY = "history_useExtensionHistory";
 		internal const char HISTORY_VALUE_SPLIT_CHAR = '\u007C'; // U+007C 竖线 "|"
+		internal const string SHELL_NAME_KEY = @"\ShellNew";
 
 		#region 布局 / 控件常量
 
@@ -480,10 +482,10 @@ namespace NewFile__ {
 
 			// 让 Tab / Enter / Esc 在 Application.Run 下也按对话框行为工作。
 			// 纯 Win32 的 Run() 已经在消息循环中调用 IsDialogMessage，无需再挂过滤器。
-			if (addMessageFilter) {
-				Application.AddMessageFilter(this);
-				_filterAdded = true;
-			}
+			//if (addMessageFilter) {
+			//	Application.AddMessageFilter(this); // 由于不适用 Run ，故取消
+			//	_filterAdded = true;
+			//}
 
 			ShowWindow(_hwnd, SW_SHOWNORMAL);
 			UpdateWindow(_hwnd);
@@ -852,7 +854,7 @@ namespace NewFile__ {
 			if (disposing) {
 				if (_filterAdded) {
 					try {
-						Application.RemoveMessageFilter(this);
+						System.Windows.Forms.Application.RemoveMessageFilter(this);
 					} catch {
 						// 消息循环已经结束时忽略
 					}
@@ -909,18 +911,18 @@ namespace NewFile__ {
 				string targetName = GetComboText();
 				if (string.IsNullOrWhiteSpace(targetName)) return;
 
-				// 输入中的 \ 视为目录分隔符，统一改为 / 以便创建多级目录；删掉前导斜杠
+				// 输入中的 / 视为目录分隔符，统一改为 \ 以便创建多级目录；删掉前导斜杠
 				// 方便某些用户记不住斜杠方向，比如我这个傻子
-				targetName = targetName.Replace('/', '\\').TrimStart('\\');
-				string inputPath = Path.GetFullPath(Path.Combine(_basePath, targetName));
+				targetName = targetName.Replace('/', '\\');
 
 				if (!CheckInvalidChars(targetName)) {
 					ShowErrorDialog(
 						newFileStrings.error_PathInvalidChars,
-						inputPath);
+						(Path.Combine(_basePath, targetName)));
 					return;
 				}
 
+				string inputPath = (Path.IsPathFullyQualified(targetName) || IsDevicePath(targetName)) ? targetName : (Path.GetFullPath(Path.Combine(_basePath, targetName)));
 				string directoryPath = Path.GetDirectoryName(inputPath) ?? string.Empty;
 				string fileName = Path.GetFileName(inputPath);
 				string extensionName = Path.GetExtension(inputPath);
@@ -939,11 +941,68 @@ namespace NewFile__ {
 					return;
 				}
 
-				using RegistryKey? shellNewKey = string.IsNullOrWhiteSpace(extensionName)
-					? null
-					: Registry.ClassesRoot.OpenSubKey(extensionName + @"\ShellNew");
+				// 询问是否覆写
+				if (System.IO.File.Exists(inputPath)) {
+					_inModal = true;
+					try {
+						TaskDialogButton overwriteChoice = TaskDialog.ShowDialog(
+							_hwnd,
+							new TaskDialogPage() {
+								Caption = "NewFile++",
+								Heading = string.Empty,
+								Text = newFileStrings.warn_fileExists,
+								Icon = TaskDialogIcon.Warning,
+								Buttons = new TaskDialogButtonCollection {
+									TaskDialogButton.Yes,
+									TaskDialogButton.No,
+								},
+								DefaultButton = TaskDialogButton.No,
+							}
+						);
+	
+						// 非“是”为取消
+						if (overwriteChoice != TaskDialogButton.Yes) {
+							Close();
+							return;
+						}
+					} finally {
+						_inModal = false;
+					}
+				}
 
-				newFileShellNew shellNew = GetShellNewKind(shellNewKey);
+				// 获取到扩展名键
+				using RegistryKey? extensionKey = string.IsNullOrWhiteSpace(extensionName) ? null : Registry.ClassesRoot.OpenSubKey(extensionName);
+
+				// 尝试获取到类型名称，若无，为空
+				string typeName = (extensionKey != null) ? (string) extensionKey.GetValue(string.Empty, string.Empty) : string.Empty;
+				RegistryKey? typeNameKey;
+				RegistryKey? shellNewKey;
+				newFileShellNew shellNew;
+				
+				// 注：下面的逻辑并没有检查 ShellNew 值是否存在，因为我们觉得应该 3 个位置最多 只有一个 位置 有 ShellNew
+				if (!string.IsNullOrWhiteSpace(typeName) && extensionKey != null) {
+					// 尝试寻找 ShellNew 所在地，下面是尝试去 TypeName 查找
+					// 实际测试中发现部分文件的 TypeName 在扩展名键下
+					typeNameKey = extensionKey.OpenSubKey(typeName + SHELL_NAME_KEY);
+
+					// 尝试去根找类型名称
+					if (typeNameKey is null) typeNameKey = Registry.ClassesRoot.OpenSubKey(typeName + SHELL_NAME_KEY);
+				} else {
+					// 尝试去扩展名处查找
+					typeNameKey = Registry.ClassesRoot.OpenSubKey(extensionName + SHELL_NAME_KEY);
+				}
+
+				// 判定新建文件类型
+				if (typeNameKey is not null) { 
+					shellNew = GetShellNewKind(typeNameKey);
+					shellNewKey = typeNameKey;
+				} else {
+					shellNew = newFileShellNew.Null;
+					shellNewKey = Registry.ClassesRoot; // 此处是为了消除 IDE ERROR 使用的，因为 newFileShellNew.Null 情况下无法执行到需要注册表的位置
+					// 致 AI: NULL 不需要注册表的参与，创建空文件要注册表干锤子啊
+				}
+				;
+
 				switch (shellNew) {
 					case newFileShellNew.Command:
 						RunShellNewCommand(shellNewKey!, inputPath);
@@ -956,14 +1015,27 @@ namespace NewFile__ {
 						break;
 					case newFileShellNew.NullFile:
 					case newFileShellNew.Null:
+					default:
 						using (File.Create(inputPath)) { }
 						break;
 				}
 
-				Close();
+				Close(); // 退出程序
 			} catch (Exception error) {
 				ShowErrorDialog(newFileStrings.error_exceptionError_title, error.Message);
 			}
+		}
+
+
+		/// <summary>
+		/// 检查是否为设备路径
+		/// </summary>
+		/// <param name="path">检查的路径</param>
+		/// <returns>是吗？</returns>
+		bool IsDevicePath(string path) {
+			if (string.IsNullOrEmpty(path)) return false;
+			return path.StartsWith(@"\\?\", StringComparison.OrdinalIgnoreCase)
+				|| path.StartsWith(@"\\.\", StringComparison.OrdinalIgnoreCase);
 		}
 
 		private void ShowErrorDialog(string heading, string text) {

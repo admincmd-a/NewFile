@@ -132,7 +132,10 @@
     <value>Unknown Path</value>
   </data>
   <data name="labelText" xml:space="preserve">
-    <value />
+    <value>None</value>
     <comment>此值硬编码于代码中，参见 newFile.DefaultLabelText</comment>
+  </data>
+  <data name="warn_fileExists" xml:space="preserve">
+    <value>File Exists. Overwriting?</value>
   </data>
 </root>

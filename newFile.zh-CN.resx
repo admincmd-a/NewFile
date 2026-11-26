@@ -132,4 +132,7 @@
   <data name="labelText" xml:space="preserve">
     <value>NewFile++ 将会根据你输入的文件名或相对路径，为你创建相应的文件或文件夹。</value>
   </data>
+  <data name="warn_fileExists" xml:space="preserve">
+    <value>文件已存在。要覆写它吗？</value>
+  </data>
 </root>
