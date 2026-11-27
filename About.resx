@@ -1496,7 +1496,7 @@ o(*￣▽￣*)o
     <value>6, 6</value>
   </data>
   <data name="other_authorTalk_richTextBox.Size" type="System.Drawing.Size, System.Drawing">
-    <value>100, 96</value>
+    <value>736, 319</value>
   </data>
   <data name="other_authorTalk_richTextBox.TabIndex" type="System.Int32, mscorlib">
     <value>0</value>
@@ -1523,7 +1523,7 @@ o(*￣▽￣*)o
     <value>3, 3, 3, 3</value>
   </data>
   <data name="other_AuthorTabPage.Size" type="System.Drawing.Size, System.Drawing">
-    <value>192, 70</value>
+    <value>748, 328</value>
   </data>
   <data name="other_AuthorTabPage.TabIndex" type="System.Int32, mscorlib">
     <value>0</value>
@@ -1547,7 +1547,7 @@ o(*￣▽￣*)o
     <value>6, 6</value>
   </data>
   <data name="OthertabControl.Size" type="System.Drawing.Size, System.Drawing">
-    <value>200, 100</value>
+    <value>756, 358</value>
   </data>
   <data name="OthertabControl.TabIndex" type="System.Int32, mscorlib">
     <value>0</value>
@@ -1666,6 +1666,9 @@ o(*￣▽￣*)o
   <data name="&gt;&gt;LastButton.ZOrder" xml:space="preserve">
     <value>1</value>
   </data>
+  <metadata name="$this.Language" type="System.Globalization.CultureInfo, System.Private.CoreLib, Culture=neutral, PublicKeyToken=7cec85d7bea7798e">
+    <value>zh-Hans</value>
+  </metadata>
   <metadata name="$this.Localizable" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>

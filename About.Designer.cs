@@ -162,6 +162,7 @@ namespace NewFile__ {
 			// 
 			resources.ApplyResources(label2, "label2");
 			label2.Name = "label2";
+			label2.Click += label2_Click;
 			// 
 			// label1
 			// 
@@ -458,6 +459,7 @@ namespace NewFile__ {
 			MaximizeBox = false;
 			MinimizeBox = false;
 			Name = "About";
+			Load += About_Load;
 			TabControl.ResumeLayout(false);
 			aboutTabPage.ResumeLayout(false);
 			aboutTabPage.PerformLayout();

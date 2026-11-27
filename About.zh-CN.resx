@@ -120,6 +120,9 @@
   <data name="okButton.Text" xml:space="preserve">
     <value>确定(&amp;O)</value>
   </data>
+  <data name="aboutTabPage.Text" xml:space="preserve">
+    <value>关于「NewFile++」</value>
+  </data>
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
   <data name="main_websiteLinkLabel1.Location" type="System.Drawing.Point, System.Drawing">
     <value>189, 336</value>
@@ -140,8 +143,8 @@
     <value>NewFile++ 是一款新建文件小工具。支持输入任何合法的文件名或者相对路径来创建文件或文件夹。
 她最初旨在解决 Windows 新建文件菜单项目太长以及无法创建少见文件的问题。其使用 .NET 10 构建。</value>
   </data>
-  <data name="aboutTabPage.Text" xml:space="preserve">
-    <value>关于「NewFile++」</value>
+  <data name="authorTabPage.Text" xml:space="preserve">
+    <value>开发者</value>
   </data>
   <data name="groupBox1.Location" type="System.Drawing.Point, System.Drawing">
     <value>6, 8</value>
@@ -149,8 +152,8 @@
   <data name="groupBox1.Text" xml:space="preserve">
     <value>开发者</value>
   </data>
-  <data name="authorTabPage.Text" xml:space="preserve">
-    <value>开发者</value>
+  <data name="thanksTabPage.Text" xml:space="preserve">
+    <value>鸣谢</value>
   </data>
   <data name="label4.Location" type="System.Drawing.Point, System.Drawing">
     <value>12, 9</value>
@@ -161,8 +164,8 @@
   <data name="label4.Text" xml:space="preserve">
     <value>作者感谢下列的软件项目或个人对本项目有意或无意的帮助：(&amp;T) </value>
   </data>
-  <data name="thanksTabPage.Text" xml:space="preserve">
-    <value>鸣谢</value>
+  <data name="translatorTabPage.Text" xml:space="preserve">
+    <value>译者</value>
   </data>
   <data name="translator_tree.Nodes" mimetype="application/x-microsoft.net.object.binary.base64">
     <value>
@@ -184,8 +187,8 @@
   <data name="label5.Text" xml:space="preserve">
     <value>作者感谢下列译者对本软件的国际化与本地化(&amp;T) ：</value>
   </data>
-  <data name="translatorTabPage.Text" xml:space="preserve">
-    <value>译者</value>
+  <data name="licenseTabPage.Text" xml:space="preserve">
+    <value>许可协议</value>
   </data>
   <data name="label7.Size" type="System.Drawing.Size, System.Drawing">
     <value>87, 17</value>
@@ -199,11 +202,11 @@
   <data name="label6.Text" xml:space="preserve">
     <value>本软件使用下列许可协议向您授权：</value>
   </data>
-  <data name="licenseTabPage.Text" xml:space="preserve">
-    <value>许可协议</value>
-  </data>
   <data name="versionTabPage.Text" xml:space="preserve">
     <value>版本</value>
+  </data>
+  <data name="softwareTabPage.Text" xml:space="preserve">
+    <value>第三方软件</value>
   </data>
   <data name="label8.Size" type="System.Drawing.Size, System.Drawing">
     <value>255, 17</value>
@@ -211,11 +214,11 @@
   <data name="label8.Text" xml:space="preserve">
     <value>选择一个项目，然后在右侧查看详细信息(&amp;S) ：</value>
   </data>
-  <data name="softwareTabPage.Text" xml:space="preserve">
-    <value>第三方软件</value>
+  <data name="otherTabPage.Text" xml:space="preserve">
+    <value>其他</value>
   </data>
-  <data name="other_authorTalk_richTextBox.Size" type="System.Drawing.Size, System.Drawing">
-    <value>736, 313</value>
+  <data name="OthertabControl.Size" type="System.Drawing.Size, System.Drawing">
+    <value>756, 355</value>
   </data>
   <data name="other_AuthorTabPage.Size" type="System.Drawing.Size, System.Drawing">
     <value>748, 325</value>
@@ -223,11 +226,8 @@
   <data name="other_AuthorTabPage.Text" xml:space="preserve">
     <value>作者碎碎念</value>
   </data>
-  <data name="OthertabControl.Size" type="System.Drawing.Size, System.Drawing">
-    <value>756, 355</value>
-  </data>
-  <data name="otherTabPage.Text" xml:space="preserve">
-    <value>其他</value>
+  <data name="other_authorTalk_richTextBox.Size" type="System.Drawing.Size, System.Drawing">
+    <value>736, 313</value>
   </data>
   <data name="NextButton.Text" xml:space="preserve">
     <value>下一页(&amp;N) &gt;&gt;</value>
