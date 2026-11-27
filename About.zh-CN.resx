@@ -164,9 +164,6 @@
   <data name="thanksTabPage.Text" xml:space="preserve">
     <value>鸣谢</value>
   </data>
-  <data name="translatorNameLabel.Location" type="System.Drawing.Point, System.Drawing">
-    <value>202, 57</value>
-  </data>
   <data name="translator_tree.Nodes" mimetype="application/x-microsoft.net.object.binary.base64">
     <value>
         AAEAAAD/////AQAAAAAAAAAMAgAAAEZTeXN0ZW0uV2luZG93cy5Gb3JtcywgQ3VsdHVyZT1uZXV0cmFs
@@ -208,9 +205,6 @@
   <data name="versionTabPage.Text" xml:space="preserve">
     <value>版本</value>
   </data>
-  <data name="rs_ver.Location" type="System.Drawing.Point, System.Drawing">
-    <value>202, 58</value>
-  </data>
   <data name="label8.Size" type="System.Drawing.Size, System.Drawing">
     <value>255, 17</value>
   </data>
@@ -222,6 +216,9 @@
   </data>
   <data name="other_authorTalk_richTextBox.Size" type="System.Drawing.Size, System.Drawing">
     <value>736, 313</value>
+  </data>
+  <data name="other_AuthorTabPage.Size" type="System.Drawing.Size, System.Drawing">
+    <value>748, 325</value>
   </data>
   <data name="other_AuthorTabPage.Text" xml:space="preserve">
     <value>作者碎碎念</value>

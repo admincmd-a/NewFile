@@ -362,13 +362,12 @@ namespace NewFile__ {
 		/// <returns>添加的标签页对象</returns>
 		private static TabPage AddTextTab(TabControl tabControl, string title, string content) {
 			try {
-                var page = new TabPage(title)
-                {
-                    Padding = new Padding(0),
-                    UseVisualStyleBackColor = true
-                };
+				var page = new TabPage(title) {
+					Padding = new Padding(0),
+					UseVisualStyleBackColor = true
+				};
 
-                var textBox = new TextBox {
+				var textBox = new TextBox {
 					BackColor = SystemColors.Window,
 					BorderStyle = BorderStyle.None,
 					Dock = DockStyle.Fill,
@@ -423,7 +422,7 @@ namespace NewFile__ {
 		/// <param name="title">显式指定选项卡</param>
 		/// <param name="item">实际 JSON 数据</param>
 		/// <returns>标签页</returns>
-		private static TabPage AddRTFPage(TabControl tabControl,string title, SubTabInfo item) {
+		private static TabPage AddRTFPage(TabControl tabControl, string title, SubTabInfo item) {
 			try {
 				var page = new TabPage(title) {
 					Padding = new Padding(0),
@@ -621,10 +620,10 @@ namespace NewFile__ {
 		private static TabPage AddPage(TabControl tabControl, SubTabPageType type, SubTabInfo item) {
 			string typeName = (item.Type ?? string.Empty).Trim();
 			return type switch {
-				SubTabPageType.Text    => AddTextTab(tabControl, item),
-				SubTabPageType.RTF     => AddRTFTab(tabControl, item),
+				SubTabPageType.Text => AddTextTab(tabControl, item),
+				SubTabPageType.RTF => AddRTFTab(tabControl, item),
 				SubTabPageType.ListBox => AddListBoxTab(tabControl, item),
-				_                      => AddTextTab(tabControl, GetTabTitle(item), FormatString("about.tab.unknownType", typeName)),
+				_ => AddTextTab(tabControl, GetTabTitle(item), FormatString("about.tab.unknownType", typeName)),
 			};
 		}
 		#endregion
@@ -696,6 +695,14 @@ namespace NewFile__ {
 		}
 
 		#endregion
+
+		private void About_Load(object sender, EventArgs e) {
+
+		}
+
+		private void label2_Click(object sender, EventArgs e) {
+
+		}
 	}
 
 	// software.json 数组中的一项。
