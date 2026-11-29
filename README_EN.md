@@ -46,7 +46,7 @@ This project is maintained by an individual with limited time, energy, and abili
 
 ## Installation
 ### Compiled Binaries
-You can download the latest release from the [Releases](https://github.com/admincmd-a/newfile/Releases) section on the right.
+You can download the latest release from the [Releases](https://github.com/admincmd-a/NewFile/releases) section on the right.
 Alternatively, you can clone this repository and build it yourself.
 
 ### Runtime
