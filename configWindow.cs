@@ -136,7 +136,7 @@ namespace NewFile__ {
 
 				// 设置到当前路径，%V = 资源管理器传入的目录
 				using RegistryKey commandKey = key.CreateSubKey(CommandSubKey);
-				commandKey.SetValue(string.Empty, $"\"{Application.ExecutablePath}\" %V", RegistryValueKind.String);
+				commandKey.SetValue(string.Empty, $"\"{Application.ExecutablePath}\" \"%V\"", RegistryValueKind.String);
 			}
 
 
@@ -481,6 +481,25 @@ namespace NewFile__ {
 
 		private void aboutButton_Click_1(object sender, EventArgs e) {
 			aboutButton_Click(sender, e);
+		}
+
+		private void uninstallButton_Click(object sender, EventArgs e) {
+			try {
+				ProcessStartInfo startInfo = new ProcessStartInfo {
+					FileName = @"cmd.exe",
+					Arguments = "\"" + "/c .\\uninstall.bat" + "\"",
+					UseShellExecute = true, // 必须为 true，才能使用 Shell 动词
+					Verb = "runas"         // 指定 "runas" 动词以请求管理员权限
+				};
+
+				Process.Start(startInfo);
+				Close();
+			} catch (Win32Exception ex) when (ex.NativeErrorCode == 1223) {
+				// 错误代码 1223 表示用户取消了 UAC 授权提示
+			} catch (Exception ex) {
+				// 处理其他可能的错误
+				showError("", ex.ToString());
+			}
 		}
 	}
 }

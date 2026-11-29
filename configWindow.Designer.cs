@@ -95,21 +95,21 @@ namespace NewFile__ {
 			// 
 			// TabControl
 			// 
-			resources.ApplyResources(TabControl, "TabControl");
 			TabControl.Controls.Add(MainWindowTabPage);
 			TabControl.Controls.Add(menuTabPage);
 			TabControl.Controls.Add(UninstallTabPage);
 			TabControl.Controls.Add(advancedTabPage);
+			resources.ApplyResources(TabControl, "TabControl");
 			TabControl.Name = "TabControl";
 			TabControl.SelectedIndex = 0;
 			// 
 			// MainWindowTabPage
 			// 
-			resources.ApplyResources(MainWindowTabPage, "MainWindowTabPage");
 			MainWindowTabPage.Controls.Add(main_useNoneTitleBar);
 			MainWindowTabPage.Controls.Add(main_useNoTextStyle);
 			MainWindowTabPage.Controls.Add(main_LoseClose);
 			MainWindowTabPage.Controls.Add(useNoButtonStyle);
+			resources.ApplyResources(MainWindowTabPage, "MainWindowTabPage");
 			MainWindowTabPage.Name = "MainWindowTabPage";
 			MainWindowTabPage.UseVisualStyleBackColor = true;
 			// 
@@ -142,9 +142,9 @@ namespace NewFile__ {
 			// 
 			// menuTabPage
 			// 
-			resources.ApplyResources(menuTabPage, "menuTabPage");
 			menuTabPage.Controls.Add(label2);
 			menuTabPage.Controls.Add(menu_tabControl);
+			resources.ApplyResources(menuTabPage, "menuTabPage");
 			menuTabPage.Name = "menuTabPage";
 			menuTabPage.UseVisualStyleBackColor = true;
 			// 
@@ -155,21 +155,21 @@ namespace NewFile__ {
 			// 
 			// menu_tabControl
 			// 
-			resources.ApplyResources(menu_tabControl, "menu_tabControl");
 			menu_tabControl.Controls.Add(menu_dirBackground);
 			menu_tabControl.Controls.Add(menu_add);
+			resources.ApplyResources(menu_tabControl, "menu_tabControl");
 			menu_tabControl.Name = "menu_tabControl";
 			menu_tabControl.SelectedIndex = 0;
 			// 
 			// menu_dirBackground
 			// 
-			resources.ApplyResources(menu_dirBackground, "menu_dirBackground");
 			menu_dirBackground.Controls.Add(menu_dirBack_regisrty);
 			menu_dirBackground.Controls.Add(menu_dirBack_enable);
 			menu_dirBackground.Controls.Add(menu_dirBack_place);
 			menu_dirBackground.Controls.Add(menu_dirBack_group);
 			menu_dirBackground.Controls.Add(menu_dirBack_text);
 			menu_dirBackground.Controls.Add(label3);
+			resources.ApplyResources(menu_dirBackground, "menu_dirBackground");
 			menu_dirBackground.Name = "menu_dirBackground";
 			menu_dirBackground.UseVisualStyleBackColor = true;
 			// 
@@ -188,18 +188,18 @@ namespace NewFile__ {
 			// 
 			// menu_dirBack_place
 			// 
-			resources.ApplyResources(menu_dirBack_place, "menu_dirBack_place");
 			menu_dirBack_place.Controls.Add(menu_dirBack_placeCombo);
 			menu_dirBack_place.Controls.Add(label5);
+			resources.ApplyResources(menu_dirBack_place, "menu_dirBack_place");
 			menu_dirBack_place.Name = "menu_dirBack_place";
 			menu_dirBack_place.TabStop = false;
 			// 
 			// menu_dirBack_placeCombo
 			// 
-			resources.ApplyResources(menu_dirBack_placeCombo, "menu_dirBack_placeCombo");
 			menu_dirBack_placeCombo.DropDownStyle = ComboBoxStyle.DropDownList;
 			menu_dirBack_placeCombo.FormattingEnabled = true;
 			menu_dirBack_placeCombo.Items.AddRange(new object[] { resources.GetString("menu_dirBack_placeCombo.Items"), resources.GetString("menu_dirBack_placeCombo.Items1"), resources.GetString("menu_dirBack_placeCombo.Items2") });
+			resources.ApplyResources(menu_dirBack_placeCombo, "menu_dirBack_placeCombo");
 			menu_dirBack_placeCombo.Name = "menu_dirBack_placeCombo";
 			// 
 			// label5
@@ -209,12 +209,12 @@ namespace NewFile__ {
 			// 
 			// menu_dirBack_group
 			// 
-			resources.ApplyResources(menu_dirBack_group, "menu_dirBack_group");
 			menu_dirBack_group.Controls.Add(menu_dirBack_icon_useUAC);
 			menu_dirBack_group.Controls.Add(menu_dirBack_icon_iconBox);
 			menu_dirBack_group.Controls.Add(menu_dirBack_icon_removeButton);
 			menu_dirBack_group.Controls.Add(menu_dirBack_icon_selectButton);
 			menu_dirBack_group.Controls.Add(label4);
+			resources.ApplyResources(menu_dirBack_group, "menu_dirBack_group");
 			menu_dirBack_group.Name = "menu_dirBack_group";
 			menu_dirBack_group.TabStop = false;
 			// 
@@ -262,7 +262,6 @@ namespace NewFile__ {
 			// 
 			// menu_add
 			// 
-			resources.ApplyResources(menu_add, "menu_add");
 			menu_add.Controls.Add(menu_add_openRegTypeName);
 			menu_add.Controls.Add(menu_add_openRegExtension);
 			menu_add.Controls.Add(menu_add_place);
@@ -274,6 +273,7 @@ namespace NewFile__ {
 			menu_add.Controls.Add(menu_add_extension);
 			menu_add.Controls.Add(label6);
 			menu_add.Controls.Add(menu_add_enable);
+			resources.ApplyResources(menu_add, "menu_add");
 			menu_add.Name = "menu_add";
 			menu_add.UseVisualStyleBackColor = true;
 			// 
@@ -293,17 +293,17 @@ namespace NewFile__ {
 			// 
 			// menu_add_place
 			// 
-			resources.ApplyResources(menu_add_place, "menu_add_place");
 			menu_add_place.Controls.Add(comboBox1);
 			menu_add_place.Controls.Add(label10);
+			resources.ApplyResources(menu_add_place, "menu_add_place");
 			menu_add_place.Name = "menu_add_place";
 			menu_add_place.TabStop = false;
 			// 
 			// comboBox1
 			// 
-			resources.ApplyResources(comboBox1, "comboBox1");
 			comboBox1.DisplayMember = "1";
 			comboBox1.DropDownStyle = ComboBoxStyle.DropDownList;
+			resources.ApplyResources(comboBox1, "comboBox1");
 			comboBox1.FormattingEnabled = true;
 			comboBox1.Items.AddRange(new object[] { resources.GetString("comboBox1.Items"), resources.GetString("comboBox1.Items1") });
 			comboBox1.Name = "comboBox1";
@@ -315,11 +315,11 @@ namespace NewFile__ {
 			// 
 			// menu_add_icon
 			// 
-			resources.ApplyResources(menu_add_icon, "menu_add_icon");
 			menu_add_icon.Controls.Add(menu_add_icon_remove);
 			menu_add_icon.Controls.Add(menu_add_icon_select);
 			menu_add_icon.Controls.Add(menu_add_iconBox);
 			menu_add_icon.Controls.Add(label9);
+			resources.ApplyResources(menu_add_icon, "menu_add_icon");
 			menu_add_icon.Name = "menu_add_icon";
 			menu_add_icon.TabStop = false;
 			// 
@@ -389,10 +389,10 @@ namespace NewFile__ {
 			// 
 			// UninstallTabPage
 			// 
-			resources.ApplyResources(UninstallTabPage, "UninstallTabPage");
 			UninstallTabPage.Controls.Add(uninstallButton);
 			UninstallTabPage.Controls.Add(UninstallCheckBox);
 			UninstallTabPage.Controls.Add(label1);
+			resources.ApplyResources(UninstallTabPage, "UninstallTabPage");
 			UninstallTabPage.Name = "UninstallTabPage";
 			UninstallTabPage.UseVisualStyleBackColor = true;
 			// 
@@ -401,6 +401,7 @@ namespace NewFile__ {
 			resources.ApplyResources(uninstallButton, "uninstallButton");
 			uninstallButton.Name = "uninstallButton";
 			uninstallButton.UseVisualStyleBackColor = true;
+			uninstallButton.Click += uninstallButton_Click;
 			// 
 			// UninstallCheckBox
 			// 
@@ -416,9 +417,9 @@ namespace NewFile__ {
 			// 
 			// advancedTabPage
 			// 
-			resources.ApplyResources(advancedTabPage, "advancedTabPage");
 			advancedTabPage.Controls.Add(button3);
 			advancedTabPage.Controls.Add(label12);
+			resources.ApplyResources(advancedTabPage, "advancedTabPage");
 			advancedTabPage.Name = "advancedTabPage";
 			advancedTabPage.UseVisualStyleBackColor = true;
 			// 
