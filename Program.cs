@@ -19,7 +19,7 @@ namespace NewFile__ {
 			Thread.CurrentThread.CurrentCulture = new CultureInfo(currentLanguage);
 			Thread.CurrentThread.CurrentUICulture = new CultureInfo(currentLanguage);
 
-			Application.SetHighDpiMode(HighDpiMode.DpiUnaware); // 避开高 DPI 计算
+			// Application.SetHighDpiMode(HighDpiMode.DpiUnaware); // 避开高 DPI 计算
 			Application.EnableVisualStyles();
 
 			// 设置自动颜色格式

@@ -103,6 +103,7 @@ namespace NewFile__ {
 			// 
 			// TabControl
 			// 
+			resources.ApplyResources(TabControl, "TabControl");
 			TabControl.Controls.Add(aboutTabPage);
 			TabControl.Controls.Add(authorTabPage);
 			TabControl.Controls.Add(thanksTabPage);
@@ -112,7 +113,6 @@ namespace NewFile__ {
 			TabControl.Controls.Add(softwareTabPage);
 			TabControl.Controls.Add(otherTabPage);
 			TabControl.HotTrack = true;
-			resources.ApplyResources(TabControl, "TabControl");
 			TabControl.Multiline = true;
 			TabControl.Name = "TabControl";
 			TabControl.SelectedIndex = 0;
@@ -120,20 +120,20 @@ namespace NewFile__ {
 			// 
 			// aboutTabPage
 			// 
+			resources.ApplyResources(aboutTabPage, "aboutTabPage");
 			aboutTabPage.Controls.Add(pictureBox1);
 			aboutTabPage.Controls.Add(main_websiteLinkLabel1);
 			aboutTabPage.Controls.Add(main_KillBuglinkLabel);
 			aboutTabPage.Controls.Add(main_GithublinkLabel);
 			aboutTabPage.Controls.Add(label2);
 			aboutTabPage.Controls.Add(label1);
-			resources.ApplyResources(aboutTabPage, "aboutTabPage");
 			aboutTabPage.Name = "aboutTabPage";
 			aboutTabPage.UseVisualStyleBackColor = true;
 			// 
 			// pictureBox1
 			// 
-			pictureBox1.Image = Properties.Resources.exe_256;
 			resources.ApplyResources(pictureBox1, "pictureBox1");
+			pictureBox1.Image = Properties.Resources.exe_256;
 			pictureBox1.Name = "pictureBox1";
 			pictureBox1.TabStop = false;
 			// 
@@ -172,18 +172,18 @@ namespace NewFile__ {
 			// 
 			// authorTabPage
 			// 
-			authorTabPage.Controls.Add(groupBox1);
 			resources.ApplyResources(authorTabPage, "authorTabPage");
+			authorTabPage.Controls.Add(groupBox1);
 			authorTabPage.Name = "authorTabPage";
 			authorTabPage.UseVisualStyleBackColor = true;
 			// 
 			// groupBox1
 			// 
+			resources.ApplyResources(groupBox1, "groupBox1");
 			groupBox1.Controls.Add(originAuthorBilibililinkLabel);
 			groupBox1.Controls.Add(originAuthorWebsitelinkLabel);
 			groupBox1.Controls.Add(originAuthorGithublinkLabel);
 			groupBox1.Controls.Add(label3);
-			resources.ApplyResources(groupBox1, "groupBox1");
 			groupBox1.Name = "groupBox1";
 			groupBox1.TabStop = false;
 			// 
@@ -215,9 +215,9 @@ namespace NewFile__ {
 			// 
 			// thanksTabPage
 			// 
+			resources.ApplyResources(thanksTabPage, "thanksTabPage");
 			thanksTabPage.Controls.Add(thanks_rtfBox);
 			thanksTabPage.Controls.Add(label4);
-			resources.ApplyResources(thanksTabPage, "thanksTabPage");
 			thanksTabPage.Name = "thanksTabPage";
 			thanksTabPage.UseVisualStyleBackColor = true;
 			// 
@@ -234,19 +234,19 @@ namespace NewFile__ {
 			// 
 			// translatorTabPage
 			// 
+			resources.ApplyResources(translatorTabPage, "translatorTabPage");
 			translatorTabPage.Controls.Add(translator_tab);
 			translatorTabPage.Controls.Add(translatorNameLabel);
 			translatorTabPage.Controls.Add(translator_tree);
 			translatorTabPage.Controls.Add(translator_LanguageNameLabel);
 			translatorTabPage.Controls.Add(label5);
-			resources.ApplyResources(translatorTabPage, "translatorTabPage");
 			translatorTabPage.Name = "translatorTabPage";
 			translatorTabPage.UseVisualStyleBackColor = true;
 			// 
 			// translator_tab
 			// 
-			translator_tab.Controls.Add(tabPage1);
 			resources.ApplyResources(translator_tab, "translator_tab");
+			translator_tab.Controls.Add(tabPage1);
 			translator_tab.Name = "translator_tab";
 			translator_tab.SelectedIndex = 0;
 			// 
@@ -279,24 +279,24 @@ namespace NewFile__ {
 			// 
 			// licenseTabPage
 			// 
+			resources.ApplyResources(licenseTabPage, "licenseTabPage");
 			licenseTabPage.Controls.Add(LicenseTabControl);
 			licenseTabPage.Controls.Add(label6);
-			resources.ApplyResources(licenseTabPage, "licenseTabPage");
 			licenseTabPage.Name = "licenseTabPage";
 			licenseTabPage.UseVisualStyleBackColor = true;
 			// 
 			// LicenseTabControl
 			// 
-			LicenseTabControl.Controls.Add(License_tabPage1);
 			resources.ApplyResources(LicenseTabControl, "LicenseTabControl");
+			LicenseTabControl.Controls.Add(License_tabPage1);
 			LicenseTabControl.Name = "LicenseTabControl";
 			LicenseTabControl.SelectedIndex = 0;
 			// 
 			// License_tabPage1
 			// 
+			resources.ApplyResources(License_tabPage1, "License_tabPage1");
 			License_tabPage1.Controls.Add(label7);
 			License_tabPage1.Controls.Add(textBox1);
-			resources.ApplyResources(License_tabPage1, "License_tabPage1");
 			License_tabPage1.Name = "License_tabPage1";
 			License_tabPage1.UseVisualStyleBackColor = true;
 			// 
@@ -318,11 +318,11 @@ namespace NewFile__ {
 			// 
 			// versionTabPage
 			// 
+			resources.ApplyResources(versionTabPage, "versionTabPage");
 			versionTabPage.Controls.Add(label9);
 			versionTabPage.Controls.Add(label10);
 			versionTabPage.Controls.Add(tabControl2);
 			versionTabPage.Controls.Add(treeView1);
-			resources.ApplyResources(versionTabPage, "versionTabPage");
 			versionTabPage.Name = "versionTabPage";
 			versionTabPage.UseVisualStyleBackColor = true;
 			// 
@@ -338,8 +338,8 @@ namespace NewFile__ {
 			// 
 			// tabControl2
 			// 
-			tabControl2.Controls.Add(tabPage2);
 			resources.ApplyResources(tabControl2, "tabControl2");
+			tabControl2.Controls.Add(tabPage2);
 			tabControl2.Name = "tabControl2";
 			tabControl2.SelectedIndex = 0;
 			// 
@@ -356,13 +356,13 @@ namespace NewFile__ {
 			// 
 			// softwareTabPage
 			// 
+			resources.ApplyResources(softwareTabPage, "softwareTabPage");
 			softwareTabPage.Controls.Add(rs_link);
 			softwareTabPage.Controls.Add(rs_ver);
 			softwareTabPage.Controls.Add(rs_title);
 			softwareTabPage.Controls.Add(label8);
 			softwareTabPage.Controls.Add(rs_tabControl);
 			softwareTabPage.Controls.Add(rs_ListBox);
-			resources.ApplyResources(softwareTabPage, "softwareTabPage");
 			softwareTabPage.Name = "softwareTabPage";
 			softwareTabPage.UseVisualStyleBackColor = true;
 			// 
@@ -389,8 +389,8 @@ namespace NewFile__ {
 			// 
 			// rs_tabControl
 			// 
-			rs_tabControl.Controls.Add(rs_info);
 			resources.ApplyResources(rs_tabControl, "rs_tabControl");
+			rs_tabControl.Controls.Add(rs_info);
 			rs_tabControl.Name = "rs_tabControl";
 			rs_tabControl.SelectedIndex = 0;
 			// 
@@ -402,28 +402,28 @@ namespace NewFile__ {
 			// 
 			// rs_ListBox
 			// 
-			rs_ListBox.FormattingEnabled = true;
 			resources.ApplyResources(rs_ListBox, "rs_ListBox");
+			rs_ListBox.FormattingEnabled = true;
 			rs_ListBox.Name = "rs_ListBox";
 			// 
 			// otherTabPage
 			// 
-			otherTabPage.Controls.Add(OthertabControl);
 			resources.ApplyResources(otherTabPage, "otherTabPage");
+			otherTabPage.Controls.Add(OthertabControl);
 			otherTabPage.Name = "otherTabPage";
 			otherTabPage.UseVisualStyleBackColor = true;
 			// 
 			// OthertabControl
 			// 
-			OthertabControl.Controls.Add(other_AuthorTabPage);
 			resources.ApplyResources(OthertabControl, "OthertabControl");
+			OthertabControl.Controls.Add(other_AuthorTabPage);
 			OthertabControl.Name = "OthertabControl";
 			OthertabControl.SelectedIndex = 0;
 			// 
 			// other_AuthorTabPage
 			// 
-			other_AuthorTabPage.Controls.Add(other_authorTalk_richTextBox);
 			resources.ApplyResources(other_AuthorTabPage, "other_AuthorTabPage");
+			other_AuthorTabPage.Controls.Add(other_authorTalk_richTextBox);
 			other_AuthorTabPage.Name = "other_AuthorTabPage";
 			other_AuthorTabPage.UseVisualStyleBackColor = true;
 			// 
