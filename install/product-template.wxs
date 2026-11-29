@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*" Name="__PRODUCT_NAME__" Language="__LANGUAGE__" Version="__VERSION__" Manufacturer="__MANUFACTURER__" UpgradeCode="__UPGRADE_CODE__">
+    <Package InstallerVersion="500" Compressed="yes" InstallScope="__INSTALL_SCOPE__" Platform="__PLATFORM__" Description="__DESCRIPTION__" Manufacturer="__MANUFACTURER__" />
+
+    <MajorUpgrade DowngradeErrorMessage="A newer version of __PRODUCT_NAME__ is already installed." />
+
+    <MediaTemplate EmbedCab="yes" />
+
+    <Icon Id="AppIcon" SourceFile="__ICON_PATH__" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon" />
+
+    <WixVariable Id="WixUILicenseRtf" Value="__LICENSE_RTF__" />
+
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="__PROGRAM_FILES_DIR__">
+        <Directory Id="INSTALLDIR" Name="__INSTALLDIR_NAME__" />
+      </Directory>
+      <Directory Id="ProgramMenuFolder">
+        <Directory Id="ApplicationProgramsFolder" Name="__PRODUCT_NAME__" />
+      </Directory>
+    </Directory>
+
+    <Feature Id="MainFeature" Title="__PRODUCT_NAME__" Level="1">
+      <ComponentGroupRef Id="ProductComponents" />
+      <ComponentRef Id="StartMenuShortcutComponent" />
+      <ComponentRef Id="RuntimeRegistryCleanupComponent" />
+    </Feature>
+
+    <UIRef Id="WixUI_InstallDir" />
+    <Property Id="WIXUI_INSTALLDIR" Value="INSTALLDIR" />
+
+    <Component Id="StartMenuShortcutComponent" Directory="ApplicationProgramsFolder" Guid="__SHORTCUT_GUID__">
+      <Shortcut Id="StartMenuShortcut" Name="__PRODUCT_NAME__" Description="__DESCRIPTION__" Target="[INSTALLDIR]__EXE_NAME__" WorkingDirectory="INSTALLDIR" Icon="AppIcon" />
+      <RemoveFolder Id="RemoveApplicationProgramsFolder" On="uninstall" />
+      <RegistryValue Root="__REG_ROOT__" Key="Software\__MANUFACTURER__\__PRODUCT_NAME__" Name="installed" Type="integer" Value="1" KeyPath="yes" />
+    </Component>
+
+    <!--
+      程序运行时通过 Registry.ClassesRoot / Registry.CurrentUser 写入的键，
+      MSI 并没有对应的组件，所以不会被自动卸载。这里用 RemoveRegistryKey 声明：
+      卸载时整键递归删除（连同 command / ShellNew 等子键），键不存在时静默跳过。
+    -->
+    <Component Id="RuntimeRegistryCleanupComponent" Directory="INSTALLDIR" Guid="__CLEANUP_GUID__" Win64="__WIN64__">
+      <RegistryValue Root="__REG_ROOT__" Key="Software\__MANUFACTURER__\__PRODUCT_NAME__" Name="registryCleanup" Type="integer" Value="1" KeyPath="yes" />
+__RUNTIME_REG_CLEANUP__
+    </Component>
+  </Product>
+</Wix>

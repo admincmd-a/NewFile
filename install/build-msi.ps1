@@ -8,31 +8,28 @@
     1. 用 dotnet publish 发布应用；
     2. 用 heat.exe 递归收集发布目录下的所有文件；
     3. 生成 product.wxs，再用 candle.exe + light.exe 编译链接出 .msi；
-    4. 若本机没有 WiX Toolset v3，会尝试通过 winget 自动安装（或提示你手动装）。
+    4. 若本机没有 WiX Toolset v3，会尝试通过 winget 自动安装（或提示你手动装）；
+    5. 卸载时删除程序运行时写入的注册表项（目录背景菜单、.new_file_occupancy 等）。
+       按机器安装时清理 HKLM + HKCU，按用户安装（-PerUser）时没有管理员权限，只清理 HKCU。
 
-  前置条件（需要你做的事）：
-    a) 已安装 .NET SDK（本机已有 10.0.401，可直接用）；
+  前置条件：
+    a) 已安装 .NET SDK；
     b) WiX Toolset v3 —— 脚本会自动用 winget 安装，也可手动：
        winget install --id WiXToolset.WiXToolset -e
-       （安装 WiX 需要管理员权限，建议用“管理员身份”运行本脚本）
-    c) 默认是“框架依赖”模式，目标电脑需装 .NET Desktop Runtime 10；
-       若想免运行时，用 -SelfContained（体积会大很多）。
+    c) 默认是「框架依赖」模式，目标电脑需装 .NET Desktop Runtime 10；
+       想免运行时用 -SelfContained（体积会大很多）。
 
 .EXAMPLE
   powershell -NoProfile -ExecutionPolicy Bypass -File .\build-msi.ps1
-  默认配置：Release / win-x64 / 框架依赖 / 按机器安装，输出到 .\dist
+  默认：Release / win-x64 / 框架依赖 / 按机器安装，输出到 .\dist
 
 .EXAMPLE
   .\build-msi.ps1 -SelfContained
-  生成自包含版本（目标机无需 .NET 运行时）。
+  自包含版本（目标机无需 .NET 运行时）。
 
 .EXAMPLE
   .\build-msi.ps1 -Version 2.0.0 -PerUser
-  指定版本号，并构建“按用户安装”的 MSI（无需管理员）。
-
-.EXAMPLE
-  .\build-msi.ps1 -Runtime win-x86
-  构建 32 位版本。
+  指定版本号，按用户安装（无需管理员）。
 #>
 
 [CmdletBinding()]
@@ -52,6 +49,12 @@ param(
 
 Set-StrictMode -Version 2.0
 $ErrorActionPreference = 'Stop'
+
+Set-Location ..
+
+# --------------------------
+# Funcution
+# --------------------------
 
 function Write-Step { param([string]$Msg) Write-Host "`n==> $Msg" -ForegroundColor Cyan }
 function Write-Ok   { param([string]$Msg) Write-Host "    $Msg" -ForegroundColor Green }
@@ -86,36 +89,8 @@ function ConvertTo-Rtf {
     return $sb.ToString()
 }
 
-# ---------------- 基础检查与路径 ----------------
-$ProjectRoot = $PSScriptRoot
-$csproj      = Join-Path $ProjectRoot 'NewFile++.csproj'
-$iconSrc     = Join-Path $ProjectRoot 'icon\exe.ico'
-$licenseSrc  = Join-Path $ProjectRoot 'LICENSE.txt'
-
-if (-not (Get-Command dotnet -ErrorAction SilentlyContinue)) {
-    throw '未找到 dotnet，请先安装 .NET SDK：https://dotnet.microsoft.com/download'
-}
-if (-not (Test-Path $csproj)) { throw "找不到项目文件：$csproj" }
-
-# ---------------- 版本号 ----------------
-if ([string]::IsNullOrWhiteSpace($Version)) {
-    $raw = Get-Content -Raw $csproj
-    $m   = [regex]::Match($raw, '<FileVersion>(?<v>[^<]+)</FileVersion>')
-    $fv  = if ($m.Success) { $m.Groups['v'].Value } else { '1.0.0' }
-    $parts = $fv.Split('.')
-    $keep  = if ($parts.Count -ge 3) { 3 } else { $parts.Count }
-    $Version = ($parts[0..($keep - 1)] -join '.')
-    Write-Ok "自动读取版本号：FileVersion=$fv  ->  MSI 版本=$Version"
-}
-if ($Version -notmatch '^\d+\.\d+\.\d+(\.\d+)?$') {
-    throw "版本号格式不正确（应为 x.y.z 或 x.y.z.w）：$Version"
-}
-
-if ([string]::IsNullOrWhiteSpace($OutputDir)) {
-    $OutputDir = Join-Path $ProjectRoot 'dist'
-}
-
-# ---------------- 定位 / 安装 WiX Toolset v3 ----------------
+# WiX 定位函数
+# -------------------------- 
 function Resolve-Wix {
     $candle = (Get-Command candle.exe -ErrorAction SilentlyContinue).Source
     if ($candle) {
@@ -144,6 +119,64 @@ function Install-Wix {
         throw "WiX 安装失败（winget 退出码 $LASTEXITCODE）。请在管理员 PowerShell 里手动执行：winget install --id WiXToolset.WiXToolset -e"
     }
 }
+
+# --------------------------
+# 读取配置项
+# --------------------------
+
+# 初始化
+# 首先尝试导入 YML
+try {
+    Import-Module powershell-yaml
+} catch {
+    Install-Module -Name powershell-yaml -Scope CurrentUser -Force
+    Import-Module powershell-yaml
+}
+
+$yamlConfig = Get-Content -Path ".\install\config.yaml" -Raw -Encoding UTF8 | ConvertFrom-Yaml
+
+# WiX 数据
+$shortcutRegRoot = 'HKCU'
+$Description     = "$ProductName Setup"
+$ExeName         = $yamlConfig.ExeName
+$ShortcutGuid    = $yamlConfig.ShortcutGuid
+$CleanupGuid     = $yamlConfig.CleanupGuid                             # 卸载注册表清理组件的 Guid
+$AppName         = $yamlConfig.AppName                                 # 程序写注册表时使用的固定名称（见 configWindow.cs 的 dirBackKeyPath）
+
+$productXml = Get-Content -Path ".\install\product-template.wxs" -Raw -Encoding UTF8
+
+
+# ---------------- 基础检查与路径 ----------------
+$ProjectRoot = Join-Path $PSScriptRoot ".."
+$csproj      = Join-Path $ProjectRoot $yamlConfig.csprojFileName
+$iconSrc     = Join-Path $ProjectRoot $yamlConfig.iconStrFileName
+$licenseSrc  = Join-Path $ProjectRoot $yamlConfig.licenseStrFileName
+
+if (-not (Get-Command dotnet -ErrorAction SilentlyContinue)) {
+    throw '未找到 dotnet，请先安装 .NET SDK：https://dotnet.microsoft.com/download'
+}
+if (-not (Test-Path $csproj)) { throw "找不到项目文件：$csproj" }
+
+# ---------------- 版本号 ----------------
+if ([string]::IsNullOrWhiteSpace($Version)) {
+    $raw = Get-Content -Raw $csproj
+    $m   = [regex]::Match($raw, '<FileVersion>(?<v>[^<]+)</FileVersion>')
+    $fv  = if ($m.Success) { $m.Groups['v'].Value } else { '1.0.0' }
+    $parts = $fv.Split('.')
+    $keep  = if ($parts.Count -ge 3) { 3 } else { $parts.Count }
+    $Version = ($parts[0..($keep - 1)] -join '.')
+    Write-Ok "自动读取版本号：FileVersion=$fv  ->  MSI 版本=$Version"
+}
+if ($Version -notmatch '^\d+\.\d+\.\d+(\.\d+)?$') {
+    throw "版本号格式不正确（应为 x.y.z 或 x.y.z.w）：$Version"
+}
+
+if ([string]::IsNullOrWhiteSpace($OutputDir)) {
+    $OutputDir = Join-Path $ProjectRoot 'dist'
+}
+
+# ---------------- 定位 / 安装 WiX Toolset v3 ----------------
+
 
 $wix = Resolve-Wix
 if (-not $wix) {
@@ -197,8 +230,8 @@ Write-Step '2/4 生成 WiX 源文件（heat 收集文件 + 手写 product.wxs）'
 $componentsWxs = Join-Path $stageDir 'components.wxs'
 $productWxs    = Join-Path $stageDir 'product.wxs'
 
-# heat 递归收集发布目录下所有文件，生成一个 ComponentGroup（ProductComponents）
-& $wix.Heat dir $publishDir -cg ProductComponents -dr INSTALLDIR -gg -srd -out $componentsWxs
+# heat 递归收集发布目录下所有文件；-var var.publishDir 让 Source 变成变量，稍后由 candle 的 -d 解析成绝对路径
+& $wix.Heat dir $publishDir -cg ProductComponents -dr INSTALLDIR -gg -srd -var var.publishDir -out $componentsWxs
 if ($LASTEXITCODE -ne 0) { throw 'heat 收集文件失败。' }
 
 # 决定安装位置 / 架构
@@ -217,48 +250,34 @@ $arch = switch -Regex ($Runtime) {
     default { 'x64' }
 }
 
-$shortcutRegRoot = if ($PerUser) { 'HKCU' } else { 'HKLM' }
-$Description     = "$ProductName 安装程序"
-$ExeName         = 'NewFile++.exe'
-$ShortcutGuid    = '{B6E2D5F3-8C4E-4F7B-AD9C-3E6A1F2B8D4C}'
+# ---------------- 卸载时要清理的注册表项（程序运行时写入、MSI 未跟踪）----------------
+# 这些键由程序运行时创建（Registry.ClassesRoot 会落到 HKLM / HKCU 的 Software\Classes），
+# MSI 里没有对应组件，必须显式声明才能随卸载删除。
+$runtimeRegKeys = @(
+    'Software\Classes\.new_file_occupancy'
+    "Software\Classes\directory\background\shell\$AppName"
+    'Software\Classes\xyz.admincmd.NewFile.occupancy'
+    'Software\xyz.admincmd.newfile'    # 程序写在 HKCU；HKLM 下若有同名残留一并清掉
+)
 
-$productXml = @'
-<?xml version="1.0" encoding="UTF-8"?>
-<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
-  <Product Id="*" Name="__PRODUCT_NAME__" Language="__LANGUAGE__" Version="__VERSION__" Manufacturer="__MANUFACTURER__" UpgradeCode="__UPGRADE_CODE__">
-    <Package InstallerVersion="500" Compressed="yes" InstallScope="__INSTALL_SCOPE__" Description="__DESCRIPTION__" Manufacturer="__MANUFACTURER__" />
+# HKCU 任何安装范围都能删；HKLM 需要管理员权限，只在按机器安装时声明，避免按用户安装时卸载失败
+$cleanupHives = @('HKCU')
+if (-not $PerUser) { $cleanupHives += 'HKLM' }
 
-    <MajorUpgrade DowngradeErrorMessage="A newer version of __PRODUCT_NAME__ is already installed." />
+# 64 位程序写的是 64 位注册表视图，清理组件必须落在同一视图，否则只会删到 Wow6432Node
+$win64 = if ($arch -in @('x64', 'arm64')) { 'yes' } else { 'no' }
 
-    <MediaTemplate EmbedCab="yes" />
+$cleanupSb    = New-Object System.Text.StringBuilder
+$cleanupIndex = 0
+foreach ($regKey in $runtimeRegKeys) {
+    foreach ($hive in $cleanupHives) {
+        $cleanupIndex++
+        [void]$cleanupSb.AppendLine("      <RemoveRegistryKey Id=`"RemoveRuntimeReg_${hive}_$cleanupIndex`" Root=`"$hive`" Key=`"$regKey`" Action=`"removeOnUninstall`" />")
+    }
+}
+$runtimeRegCleanupXml = $cleanupSb.ToString().TrimEnd()
 
-    <Icon Id="AppIcon" SourceFile="__ICON_PATH__" />
-    <Property Id="ARPPRODUCTICON" Value="AppIcon" />
-
-    <WixVariable Id="WixUILicenseRtf" Value="__LICENSE_RTF__" />
-
-    <Directory Id="TARGETDIR" Name="SourceDir">
-      <Directory Id="__PROGRAM_FILES_DIR__">
-        <Directory Id="INSTALLDIR" Name="__INSTALLDIR_NAME__" />
-      </Directory>
-      <Directory Id="ProgramMenuFolder" />
-    </Directory>
-
-    <Feature Id="MainFeature" Title="__PRODUCT_NAME__" Level="1">
-      <ComponentGroupRef Id="ProductComponents" />
-      <ComponentRef Id="StartMenuShortcutComponent" />
-    </Feature>
-
-    <UIRef Id="WixUI_InstallDir" />
-    <Property Id="WIXUI_INSTALLDIR" Value="INSTALLDIR" />
-
-    <Component Id="StartMenuShortcutComponent" Directory="ProgramMenuFolder" Guid="__SHORTCUT_GUID__">
-      <Shortcut Id="StartMenuShortcut" Name="__PRODUCT_NAME__" Description="__DESCRIPTION__" Target="[INSTALLDIR]__EXE_NAME__" WorkingDirectory="INSTALLDIR" Icon="AppIcon" />
-      <RegistryValue Root="__REG_ROOT__" Key="Software\__MANUFACTURER__\__PRODUCT_NAME__" Name="installed" Type="integer" Value="1" KeyPath="yes" />
-    </Component>
-  </Product>
-</Wix>
-'@
+Write-Ok "卸载清理注册表：$($cleanupHives -join ' + ') × $($runtimeRegKeys.Count) 项（Win64=$win64）"
 
 $productXml = $productXml.
     Replace('__PRODUCT_NAME__',     (Xml-Escape $ProductName)).
@@ -267,6 +286,7 @@ $productXml = $productXml.
     Replace('__LANGUAGE__',         (Xml-Escape $Language)).
     Replace('__UPGRADE_CODE__',     (Xml-Escape $UpgradeCode)).
     Replace('__INSTALL_SCOPE__',    (Xml-Escape $installScope)).
+    Replace('__PLATFORM__',         (Xml-Escape $arch)).
     Replace('__DESCRIPTION__',      (Xml-Escape $Description)).
     Replace('__ICON_PATH__',        (Xml-Escape $iconStaging)).
     Replace('__LICENSE_RTF__',      (Xml-Escape $licenseRtf)).
@@ -274,21 +294,26 @@ $productXml = $productXml.
     Replace('__INSTALLDIR_NAME__',  (Xml-Escape $ProductName)).
     Replace('__EXE_NAME__',         (Xml-Escape $ExeName)).
     Replace('__REG_ROOT__',         (Xml-Escape $shortcutRegRoot)).
-    Replace('__SHORTCUT_GUID__',    (Xml-Escape $ShortcutGuid))
+    Replace('__SHORTCUT_GUID__',    (Xml-Escape $ShortcutGuid)).
+    Replace('__APP_NAME__',         (Xml-Escape $AppName)).
+    Replace('__CLEANUP_GUID__',     (Xml-Escape $CleanupGuid)).
+    Replace('__WIN64__',            (Xml-Escape $win64)).
+    Replace('__RUNTIME_REG_CLEANUP__', $runtimeRegCleanupXml)
+
 
 Set-Content -Path $productWxs -Value $productXml -Encoding UTF8
 
 # ---------------- 4) candle + light ----------------
-Write-Step '3/4 编译并链接 MSI（candle + light，架构：' + $arch + '）'
+Write-Step "3/4 编译并链接 MSI（candle + light，架构：$arch）"
 
-& $wix.Candle $productWxs $componentsWxs -ext WixUIExtension -arch $arch -o "$objDir\"
+& $wix.Candle $productWxs $componentsWxs -ext WixUIExtension -arch $arch "-dpublishDir=$publishDir" -o "$objDir\"
 if ($LASTEXITCODE -ne 0) { throw 'candle 编译失败。' }
 
 $productObj    = Join-Path $objDir 'product.wixobj'
 $componentsObj  = Join-Path $objDir 'components.wixobj'
 $msiTemp       = Join-Path $buildRoot "$($ProductName).msi"
 
-& $wix.Light $productObj $componentsObj -ext WixUIExtension -arch $arch -out $msiTemp
+& $wix.Light $productObj $componentsObj -ext WixUIExtension -out $msiTemp
 if ($LASTEXITCODE -ne 0) { throw 'light 链接失败。' }
 
 # ---------------- 输出 ----------------
@@ -300,8 +325,8 @@ Copy-Item $msiTemp $msiOut -Force
 
 $sizeMB = [math]::Round((Get-Item $msiOut).Length / 1MB, 2)
 Write-Host ''
-Write-Host ('已生成： ' + $msiOut) -ForegroundColor Green
-Write-Host ('大小：   ' + $sizeMB + ' MB')
+Write-Host "已生成：$msiOut" -ForegroundColor Green
+Write-Host "大小：$sizeMB MB"
 Write-Host ''
-Write-Host ('安装：   msiexec /i "' + $msiOut + '"') -ForegroundColor Yellow
-Write-Host ('卸载：   msiexec /x "' + $msiOut + '"') -ForegroundColor Yellow
+Write-Host "安装：  msiexec /i `"$msiOut`"" -ForegroundColor Yellow
+Write-Host "卸载：  msiexec /x `"$msiOut`"" -ForegroundColor Yellow

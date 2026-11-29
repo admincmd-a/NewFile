@@ -19,7 +19,7 @@ RequestExecutionLevel admin
   !define APP_NAME      "NewFile++"
 !endif
 !ifndef APP_VERSION
-  !define APP_VERSION   "1.0.5.21"        ; 需为 4 段 x.x.x.x，用于安装包文件版本信息
+  !define APP_VERSION   "0.0.1.21"        ; 需为 4 段 x.x.x.x，用于安装包文件版本信息
 !endif
 !ifndef APP_EXE
   !define APP_EXE       "NewFile++.exe"
@@ -28,7 +28,7 @@ RequestExecutionLevel admin
   !define APP_PUBLISHER "Admincmd"        ; 发布者（与软件名区分，见 ARP 的 Publisher / CompanyName）
 !endif
 !ifndef SOURCE_DIR
-  !define SOURCE_DIR    "publish"         ; dotnet publish 输出目录（相对本脚本所在目录）
+  !define SOURCE_DIR    "..\publish"         ; dotnet publish 输出目录（相对本脚本所在目录）
 !endif
 !ifndef OUT_FILE
   !define OUT_FILE      "NewFile++_windows_${APP_VERSION}_setup.exe"
@@ -37,7 +37,7 @@ RequestExecutionLevel admin
   !define APP_GUID      "{38A86434-51DA-465D-81DB-FC127F64BBAA}"   ; 控制面板入口 CLSID
 !endif
 !ifndef LICENSE_FILE
-  !define LICENSE_FILE  "LICENSE.txt"     ; 许可证页读取的文本（相对本脚本所在目录）
+  !define LICENSE_FILE  "..\LICENSE.txt"     ; 许可证页读取的文本（相对本脚本所在目录）
 !endif
 
 ; ---- PRODUCT_* 别名（兼容 setup.nsi 的写法，单一只需改上面的 APP_*） ----

@@ -2,8 +2,9 @@
 setlocal
 cd /d "%~dp0"
 
-rem NSIS compiler path (edit if yours differs)
-set "MAKENSIS=H:\PF\X32\NSIS_3.12\makensis.exe"
+powerShell -NoProfile -ExecutionPolicy Bypass -File "%~dp0sync-version.ps1"
+
+cd ..
 
 if not exist "%MAKENSIS%" (
     echo NSIS compiler not found: %MAKENSIS%
@@ -15,11 +16,14 @@ dotnet publish "NewFile++.csproj" -c Release -r win-x64 -o "publish" --self-cont
 if errorlevel 1 goto :err
 
 echo [2/2] makensis ...
-"%MAKENSIS%" "%~dp0NewFile++.nsi"
+
+"%MAKENSIS%" "%~dp0setup_merged.nsi"
 if errorlevel 1 goto :err
 
 echo.
 echo Done: %~dp0NewFile++_setup.exe
+robocopy "install" "dist" "*_setup.exe" /MOV
+
 exit /b 0
 
 :err

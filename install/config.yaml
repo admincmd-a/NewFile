@@ -1,0 +1,18 @@
+
+ExeName: NewFile++
+
+ShortcutGuid: "{B6E2D5F3-8C4E-4F7B-AD9C-3E6A1F2B8D4C}"
+
+# 卸载注册表清理组件的 Guid
+CleanupGuid: "{78F417B4-84F0-495E-94C2-899BE160566D}"
+
+# 程序写注册表时使用的固定名称（见 configWindow.cs 的 dirBackKeyPath）
+AppName: "NewFile++"
+
+
+csprojFileName: NewFile++.csproj
+
+iconStrFileName: icon\exe.ico
+
+licenseStrFileName: LICENSE.txt
+
