@@ -44,6 +44,18 @@
     <Component Id="RuntimeRegistryCleanupComponent" Directory="INSTALLDIR" Guid="__CLEANUP_GUID__" Win64="__WIN64__">
       <RegistryValue Root="__REG_ROOT__" Key="Software\__MANUFACTURER__\__PRODUCT_NAME__" Name="registryCleanup" Type="integer" Value="1" KeyPath="yes" />
 __RUNTIME_REG_CLEANUP__
+      <!--
+        旧版 NSIS 安装包（setup_merged.nsi）写入的注册表在 MSI 中没有对应组件，
+        同样用 RemoveRegistryKey 声明：仅在卸载时整键递归删除（含子键），
+        安装阶段不写这些键，键不存在时静默跳过。
+        对应 setup_merged.nsi 中“写入程序和功能卸载信息、
+        记录安装目录 + App Paths、控制面板入口”的部分（均为 HKLM 64 位视图）。
+      -->
+      <RemoveRegistryKey Id="RemoveNsisUninstallKey" Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Uninstall\__PRODUCT_NAME__" Action="removeOnUninstall" />
+      <RemoveRegistryKey Id="RemoveNsisInstallDirKey" Root="HKLM" Key="Software\__PRODUCT_NAME__" Action="removeOnUninstall" />
+      <RemoveRegistryKey Id="RemoveNsisAppPathKey" Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\App Paths\__EXE_NAME__" Action="removeOnUninstall" />
+      <RemoveRegistryKey Id="RemoveNsisControlPanelNameSpaceKey" Root="HKLM" Key="SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\ControlPanel\NameSpace\__APP_GUID__" Action="removeOnUninstall" />
+      <RemoveRegistryKey Id="RemoveNsisControlPanelClsidKey" Root="HKLM" Key="Software\Classes\CLSID\__APP_GUID__" Action="removeOnUninstall" />
     </Component>
   </Product>
 </Wix>

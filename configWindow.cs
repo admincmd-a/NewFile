@@ -435,14 +435,7 @@ namespace NewFile__ {
 		}
 
 		private void main_useNoTextStyle_CheckedChanged(object sender, EventArgs e) {
-			if (main_useNoTextStyle.Checked == true) {
-				main_useNoneTitleBar.Checked = true;
-				useNoButtonStyle.Checked = true;
 
-				// 我们来解释一下为什么要这么做
-				// 窗口的高度包含主题的边框
-				// 你要是不去边框的话，45 的高度很有可能只剩下边框了
-			}
 		}
 
 		private void useNoButtonStyle_CheckedChanged(object sender, EventArgs e) {
@@ -487,7 +480,7 @@ namespace NewFile__ {
 			try {
 				ProcessStartInfo startInfo = new ProcessStartInfo {
 					FileName = @"cmd.exe",
-					Arguments = "\"" + "/c .\\uninstall.bat" + "\"",
+					Arguments = "/c \".\\uninstall.bat\"",
 					UseShellExecute = true, // 必须为 true，才能使用 Shell 动词
 					Verb = "runas"         // 指定 "runas" 动词以请求管理员权限
 				};
@@ -500,6 +493,10 @@ namespace NewFile__ {
 				// 处理其他可能的错误
 				showError("", ex.ToString());
 			}
+		}
+
+		private void configWindow_Load(object sender, EventArgs e) {
+			helpButton.Enabled = false;
 		}
 	}
 }

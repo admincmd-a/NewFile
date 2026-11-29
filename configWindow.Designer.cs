@@ -484,6 +484,7 @@ namespace NewFile__ {
 			MaximizeBox = false;
 			MinimizeBox = false;
 			Name = "configWindow";
+			Load += configWindow_Load;
 			TabControl.ResumeLayout(false);
 			MainWindowTabPage.ResumeLayout(false);
 			MainWindowTabPage.PerformLayout();
