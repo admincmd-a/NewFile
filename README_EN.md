@@ -12,7 +12,7 @@ NewFile++ is a new file creation utility. She supports creating files or folders
 > This content is translated by machine or AI, and its meaning may differ from the original.
 
 ## Overview
-![NewFile++ Main Interface](./readme/000000.PNG)
+![NewFile++ Main Interface](./readme/DEMO.GIF)
 
 ### Quick Look
 - The main window supports creating files or folders by entering any valid file name or relative path.

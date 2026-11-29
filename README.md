@@ -9,7 +9,7 @@ NewFile++ 是一款新建文件小工具。她支持输入任何合法的文件�
 [English](README_EN.md) | **简体中文**
 
 ## 概述
-![NewFile++ 主界面](./readme/000000.PNG)
+![NewFile++ 主界面](./readme/DEMO.GIF)
 
 ### 速览
 - 主窗口支持输入任意合法文件名或相对路径创建文件
