@@ -43,7 +43,7 @@ NewFile++ 提供了一个界面，可以让你通过输入任意合法文件名�
 
 ## 安装
 ### 已编译程序
-你可以在右侧的 [Releases](https://github.com/admincmd-a/newfile/Releases) 下载最新的发布版。
+你可以在右侧的 [Releases](https://github.com/admincmd-a/NewFile/releases) 下载最新的发布版。
 或者，你也可以 clone 本仓库来自行构建。
 
 
