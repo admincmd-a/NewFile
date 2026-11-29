@@ -1,6 +1,6 @@
 @echo off
 setlocal EnableExtensions
-chcp 65001
+
 :: 切换到脚本所在目录
 cd /d "%~dp0"
 
