@@ -9,7 +9,11 @@ NewFile++ is a new file creation utility. She supports creating files or folders
 
 > [!IMPORTANT]
 > 本内容使用机器或 AI 翻译，其意义可能与原文有偏差。
+>
 > This content is translated by machine or AI, and its meaning may differ from the original.
+
+> [!IMPORTANT]
+> This project is still under development. Some features are not yet complete, there may be undesirable bugs, and the program may have defects.
 
 ## Overview
 ![NewFile++ Main Interface](./readme/DEMO.GIF)

@@ -8,6 +8,9 @@ NewFile++ 是一款新建文件小工具。她支持输入任何合法的文件�
 选择语言（Select Language）
 [English](README.md) | **简体中文**
 
+> [!IMPORTANT]
+> 此项目仍在开发中，部分功能尚未完成，可能存在不良 BUG，程序可能存在缺陷。
+
 ## 概述
 ![NewFile++ 主界面](./readme/DEMO.GIF)
 
