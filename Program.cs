@@ -26,7 +26,7 @@ namespace NewFile__ {
 			Application.SetColorMode(SystemColorMode.System);
 			if (args.Length > 0) {
 				//Application.Run(new newFile());
-				Environment.ExitCode = newFile.Run(args);
+				Environment.ExitCode = newFile_.Run(args);
 			} else {
 				Application.Run(new configWindow());
 			}
