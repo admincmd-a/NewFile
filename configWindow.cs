@@ -1,4 +1,5 @@
 ﻿using Microsoft.Win32;
+using NewFile__.Infrastructure;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -71,7 +72,7 @@ namespace NewFile__ {
 			/// MainWindowPage：三个 CheckBox 以控件名存入 PROGRAM_PATH，FALSE = 0，TRUE = 1。
 			/// </summary>
 			void saveMainWindowConfig() {
-				using RegistryKey key = Registry.CurrentUser.CreateSubKey(newFile.PROGRAM_PATH);
+				using RegistryKey key = Registry.CurrentUser.CreateSubKey(newFile_.PROGRAM_PATH);
 				setCheckBoxValue(key, main_useNoTextStyle);
 				setCheckBoxValue(key, main_LoseClose);
 				setCheckBoxValue(key, useNoButtonStyle);
@@ -206,7 +207,7 @@ namespace NewFile__ {
 
 			// 三个 CheckBox
 			void readMainWindowConfig() {
-				using RegistryKey? key = Registry.CurrentUser.OpenSubKey(newFile.PROGRAM_PATH);
+				using RegistryKey? key = Registry.CurrentUser.OpenSubKey(newFile_.PROGRAM_PATH);
 				if (key == null) return;
 
 				readCheckBoxValue(key, main_useNoTextStyle);
@@ -427,7 +428,7 @@ namespace NewFile__ {
 		}
 
 		private void button3_Click(object sender, EventArgs e) {
-			startRegistryEditor(@"HKEY_CURRENT_USER\" + newFile.PROGRAM_PATH);
+			startRegistryEditor(@"HKEY_CURRENT_USER\" + newFile_.PROGRAM_PATH);
 		}
 
 		private void main_LoseClose_Leave(object sender, EventArgs e) {
@@ -445,10 +446,10 @@ namespace NewFile__ {
 		}
 
 		private void button1_Click(object sender, EventArgs e) {
-			using RegistryKey key = Registry.CurrentUser.CreateSubKey(newFile.PROGRAM_PATH);
+			using RegistryKey key = Registry.CurrentUser.CreateSubKey(newFile_.PROGRAM_PATH);
 			if (key != null) {
 				try {
-					key.SetValue(newFile.HISTORY_KEY, string.Join(newFile.HISTORY_VALUE_SPLIT_CHAR.ToString(), ""));
+					key.SetValue(newFile_.HISTORY_KEY, string.Join(newFile_.HISTORY_VALUE_SPLIT_CHAR.ToString(), ""));
 				} catch (Exception error) {
 					showError("Write Register Error", "Unknown" + error.ToString());
 				}
@@ -497,6 +498,10 @@ namespace NewFile__ {
 
 		private void configWindow_Load(object sender, EventArgs e) {
 			helpButton.Enabled = false;
+		}
+
+		private void main_useNoneTitleBar_CheckedChanged(object sender, EventArgs e) {
+
 		}
 	}
 }

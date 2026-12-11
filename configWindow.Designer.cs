@@ -77,6 +77,7 @@ namespace NewFile__ {
 			okButton = new Button();
 			aboutButton = new Button();
 			helpButton = new Button();
+			label11 = new Label();
 			TabControl.SuspendLayout();
 			MainWindowTabPage.SuspendLayout();
 			menuTabPage.SuspendLayout();
@@ -105,6 +106,7 @@ namespace NewFile__ {
 			// 
 			// MainWindowTabPage
 			// 
+			MainWindowTabPage.Controls.Add(label11);
 			MainWindowTabPage.Controls.Add(main_useNoneTitleBar);
 			MainWindowTabPage.Controls.Add(main_useNoTextStyle);
 			MainWindowTabPage.Controls.Add(main_LoseClose);
@@ -118,6 +120,7 @@ namespace NewFile__ {
 			resources.ApplyResources(main_useNoneTitleBar, "main_useNoneTitleBar");
 			main_useNoneTitleBar.Name = "main_useNoneTitleBar";
 			main_useNoneTitleBar.UseVisualStyleBackColor = true;
+			main_useNoneTitleBar.CheckedChanged += main_useNoneTitleBar_CheckedChanged;
 			// 
 			// main_useNoTextStyle
 			// 
@@ -469,6 +472,11 @@ namespace NewFile__ {
 			helpButton.Name = "helpButton";
 			helpButton.UseVisualStyleBackColor = true;
 			// 
+			// label11
+			// 
+			resources.ApplyResources(label11, "label11");
+			label11.Name = "label11";
+			// 
 			// configWindow
 			// 
 			AcceptButton = okButton;
@@ -567,5 +575,7 @@ namespace NewFile__ {
 		private Label label12;
 		private Button button3;
 		private CheckBox main_useNoneTitleBar;
+		private Label label11;
+		private CheckedListBox checkedListBox1;
 	}
 }

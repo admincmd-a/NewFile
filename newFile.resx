@@ -117,25 +117,7 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="error_exceptionError_title" xml:space="preserve">
-    <value>Create File Error: Exception</value>
-    <comment>创建文件时发生意外错误</comment>
-  </data>
-  <data name="error_PathInvalidChars" xml:space="preserve">
-    <value>There are illegal characters in the file name or directory name.</value>
-    <comment>路径非法</comment>
-  </data>
-  <data name="error_pathIsNullOrWhite_content" xml:space="preserve">
-    <value>Unknown Directory Path: {0}</value>
-  </data>
-  <data name="error_pathIsNullOrWhite_title" xml:space="preserve">
+  <data name="error_TryResolveBasePath_UnknownPath" xml:space="preserve">
     <value>Unknown Path</value>
-  </data>
-  <data name="labelText" xml:space="preserve">
-    <value />
-    <comment>此值硬编码于代码中，参见 newFile.DefaultLabelText</comment>
-  </data>
-  <data name="warn_fileExists" xml:space="preserve">
-    <value>File Exists. Overwriting?</value>
   </data>
 </root>

@@ -118,12 +118,39 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <assembly alias="mscorlib" name="mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
-  <data name="main_useNoneTitleBar.AutoSize" type="System.Boolean, mscorlib">
+  <data name="label11.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <data name="label11.Location" type="System.Drawing.Point, System.Drawing">
+    <value>16, 58</value>
+  </data>
+  <data name="label11.Size" type="System.Drawing.Size, System.Drawing">
+    <value>293, 17</value>
+  </data>
+  <data name="label11.TabIndex" type="System.Int32, mscorlib">
+    <value>5</value>
+  </data>
+  <data name="label11.Text" xml:space="preserve">
+    <value>&amp;The window uses the following styles or controls:</value>
+  </data>
+  <data name="&gt;&gt;label11.Name" xml:space="preserve">
+    <value>label11</value>
+  </data>
+  <data name="&gt;&gt;label11.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;label11.Parent" xml:space="preserve">
+    <value>MainWindowTabPage</value>
+  </data>
+  <data name="&gt;&gt;label11.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="main_useNoneTitleBar.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
   <data name="main_useNoneTitleBar.Location" type="System.Drawing.Point, System.Drawing">
-    <value>16, 91</value>
+    <value>439, 112</value>
   </data>
   <data name="main_useNoneTitleBar.Size" type="System.Drawing.Size, System.Drawing">
     <value>137, 21</value>
@@ -144,13 +171,13 @@
     <value>MainWindowTabPage</value>
   </data>
   <data name="&gt;&gt;main_useNoneTitleBar.ZOrder" xml:space="preserve">
-    <value>0</value>
+    <value>1</value>
   </data>
   <data name="main_useNoTextStyle.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
   <data name="main_useNoTextStyle.Location" type="System.Drawing.Point, System.Drawing">
-    <value>16, 37</value>
+    <value>439, 58</value>
   </data>
   <data name="main_useNoTextStyle.Size" type="System.Drawing.Size, System.Drawing">
     <value>130, 21</value>
@@ -171,13 +198,13 @@
     <value>MainWindowTabPage</value>
   </data>
   <data name="&gt;&gt;main_useNoTextStyle.ZOrder" xml:space="preserve">
-    <value>1</value>
+    <value>2</value>
   </data>
   <data name="main_LoseClose.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
   <data name="main_LoseClose.Location" type="System.Drawing.Point, System.Drawing">
-    <value>16, 64</value>
+    <value>16, 19</value>
   </data>
   <data name="main_LoseClose.Size" type="System.Drawing.Size, System.Drawing">
     <value>254, 21</value>
@@ -198,13 +225,13 @@
     <value>MainWindowTabPage</value>
   </data>
   <data name="&gt;&gt;main_LoseClose.ZOrder" xml:space="preserve">
-    <value>2</value>
+    <value>3</value>
   </data>
   <data name="useNoButtonStyle.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
   <data name="useNoButtonStyle.Location" type="System.Drawing.Point, System.Drawing">
-    <value>16, 10</value>
+    <value>439, 31</value>
   </data>
   <data name="useNoButtonStyle.Size" type="System.Drawing.Size, System.Drawing">
     <value>144, 21</value>
@@ -225,7 +252,7 @@
     <value>MainWindowTabPage</value>
   </data>
   <data name="&gt;&gt;useNoButtonStyle.ZOrder" xml:space="preserve">
-    <value>3</value>
+    <value>4</value>
   </data>
   <data name="MainWindowTabPage.Location" type="System.Drawing.Point, System.Drawing">
     <value>4, 26</value>
