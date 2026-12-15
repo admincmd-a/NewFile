@@ -23,9 +23,11 @@ namespace NewFile__ {
 		/// the contents of this method with the code editor.
 		/// </summary>
 		private void InitializeComponent() {
+			components = new System.ComponentModel.Container();
 			System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(configWindow));
 			TabControl = new TabControl();
 			MainWindowTabPage = new TabPage();
+			label11 = new Label();
 			main_useNoneTitleBar = new CheckBox();
 			main_useNoTextStyle = new CheckBox();
 			main_LoseClose = new CheckBox();
@@ -77,7 +79,8 @@ namespace NewFile__ {
 			okButton = new Button();
 			aboutButton = new Button();
 			helpButton = new Button();
-			label11 = new Label();
+			EditStringMenuStrip = new ContextMenuStrip(components);
+			editStringToolStripMenuItem = new ToolStripMenuItem();
 			TabControl.SuspendLayout();
 			MainWindowTabPage.SuspendLayout();
 			menuTabPage.SuspendLayout();
@@ -92,6 +95,7 @@ namespace NewFile__ {
 			((System.ComponentModel.ISupportInitialize)menu_add_iconBox).BeginInit();
 			UninstallTabPage.SuspendLayout();
 			advancedTabPage.SuspendLayout();
+			EditStringMenuStrip.SuspendLayout();
 			SuspendLayout();
 			// 
 			// TabControl
@@ -114,6 +118,11 @@ namespace NewFile__ {
 			resources.ApplyResources(MainWindowTabPage, "MainWindowTabPage");
 			MainWindowTabPage.Name = "MainWindowTabPage";
 			MainWindowTabPage.UseVisualStyleBackColor = true;
+			// 
+			// label11
+			// 
+			resources.ApplyResources(label11, "label11");
+			label11.Name = "label11";
 			// 
 			// main_useNoneTitleBar
 			// 
@@ -233,6 +242,7 @@ namespace NewFile__ {
 			menu_dirBack_icon_iconBox.Name = "menu_dirBack_icon_iconBox";
 			menu_dirBack_icon_iconBox.TabStop = false;
 			menu_dirBack_icon_iconBox.Click += menu_dirBack_icon_iconBox_Click;
+			menu_dirBack_icon_iconBox.MouseUp += menu_dirBack_icon_iconBox_MouseUp;
 			// 
 			// menu_dirBack_icon_removeButton
 			// 
@@ -346,6 +356,7 @@ namespace NewFile__ {
 			menu_add_iconBox.Name = "menu_add_iconBox";
 			menu_add_iconBox.TabStop = false;
 			menu_add_iconBox.Click += pictureBox1_Click;
+			menu_add_iconBox.MouseUp += menu_add_iconBox_MouseUp;
 			// 
 			// label9
 			// 
@@ -472,10 +483,17 @@ namespace NewFile__ {
 			helpButton.Name = "helpButton";
 			helpButton.UseVisualStyleBackColor = true;
 			// 
-			// label11
+			// EditStringMenuStrip
 			// 
-			resources.ApplyResources(label11, "label11");
-			label11.Name = "label11";
+			EditStringMenuStrip.Items.AddRange(new ToolStripItem[] { editStringToolStripMenuItem });
+			EditStringMenuStrip.Name = "EditStringMenuStrip";
+			resources.ApplyResources(EditStringMenuStrip, "EditStringMenuStrip");
+			// 
+			// editStringToolStripMenuItem
+			// 
+			editStringToolStripMenuItem.Name = "editStringToolStripMenuItem";
+			resources.ApplyResources(editStringToolStripMenuItem, "editStringToolStripMenuItem");
+			editStringToolStripMenuItem.Click += editStringToolStripMenuItem_Click;
 			// 
 			// configWindow
 			// 
@@ -517,6 +535,7 @@ namespace NewFile__ {
 			UninstallTabPage.PerformLayout();
 			advancedTabPage.ResumeLayout(false);
 			advancedTabPage.PerformLayout();
+			EditStringMenuStrip.ResumeLayout(false);
 			ResumeLayout(false);
 		}
 
@@ -577,5 +596,7 @@ namespace NewFile__ {
 		private CheckBox main_useNoneTitleBar;
 		private Label label11;
 		private CheckedListBox checkedListBox1;
+		private ContextMenuStrip EditStringMenuStrip;
+		private ToolStripMenuItem editStringToolStripMenuItem;
 	}
 }

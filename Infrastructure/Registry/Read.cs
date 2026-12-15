@@ -95,7 +95,7 @@ namespace NewFile__.Infrastructure.Registry {
 		/// <returns>返回真假性，如果失败，返回 <seealso cref="defValue"/></returns>
 		public static bool GetRegistryBooleanValue(RegistryKey key, string name, bool defValue) {
 			RegistryBooleanValueReadResult result = GetRegistryBooleanValue(key, name, out _);
-
+			 
 			return result switch {
 				RegistryBooleanValueReadResult.True => true,
 				RegistryBooleanValueReadResult.False => false,

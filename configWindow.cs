@@ -1,5 +1,6 @@
 ﻿using Microsoft.Win32;
 using NewFile__.Infrastructure;
+using NewFile__.Infrastructure.Windows;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -38,6 +39,14 @@ namespace NewFile__ {
 		string addIconPath = string.Empty;
 		int dirBackIconIndex = 0;
 		int addIconIndex = 0;
+
+		internal enum IconEditEnum {
+			DirBack,
+			Add,
+			Unknown,
+		}
+
+		IconEditEnum iconEditSelectIndex = IconEditEnum.Unknown;
 
 
 		public configWindow() {
@@ -370,7 +379,7 @@ namespace NewFile__ {
 		}
 
 		private void pictureBox1_Click(object sender, EventArgs e) {
-			menu_add_icon_select_Click(sender, e);
+			//menu_add_icon_select_Click(sender, e);
 		}
 
 		[DllImport("shell32.dll", CharSet = CharSet.Unicode, EntryPoint = "#62", SetLastError = true)]
@@ -394,7 +403,7 @@ namespace NewFile__ {
 		}
 
 		private void menu_dirBack_icon_iconBox_Click(object sender, EventArgs e) {
-			menu_dirBack_icon_selectButton_Click(sender, e);
+			//menu_dirBack_icon_selectButton_Click(sender, e);
 		}
 
 		private void menu_dirBack_regisrty_Click_1(object sender, EventArgs e) {
@@ -470,7 +479,7 @@ namespace NewFile__ {
 		}
 
 		private void aboutButton_Click(object sender, EventArgs e) {
-			new About().ShowDialog();
+			new AboutWindow().ShowDialog();
 		}
 
 		private void aboutButton_Click_1(object sender, EventArgs e) {
@@ -502,6 +511,56 @@ namespace NewFile__ {
 
 		private void main_useNoneTitleBar_CheckedChanged(object sender, EventArgs e) {
 
+		}
+
+
+		private void menu_dirBack_icon_iconBox_MouseUp(object sender, MouseEventArgs e) {
+			if (e.Button == MouseButtons.Right) {
+				iconEditSelectIndex = IconEditEnum.DirBack;
+				EditStringMenuStrip.Show(menu_dirBack_icon_iconBox, new Point(0, 0));
+			} else {
+				menu_dirBack_icon_selectButton_Click(sender, e);
+			}
+		}
+
+		private void menu_add_iconBox_MouseUp(object sender, MouseEventArgs e) {
+			if (e.Button == MouseButtons.Left) {
+				iconEditSelectIndex = IconEditEnum.Add;
+				EditStringMenuStrip.Show(menu_add_iconBox, new Point(0, 0));
+			} else {
+				menu_add_icon_select_Click(sender, e);
+			}
+		}
+
+		private void editStringToolStripMenuItem_Click(object sender, EventArgs e) {
+			editStringMenuItemOpenWindow(iconEditSelectIndex);
+		}
+
+		private void editStringMenuItemOpenWindow(IconEditEnum cl) {
+			var value = string.Empty;
+			string[] valueArray;
+			switch (cl) {
+				case IconEditEnum.DirBack:
+					value = dirBackIconPath + ", " + dirBackIconIndex;
+					openWindow(out dirBackIconPath, out dirBackIconIndex);
+					break;
+				case IconEditEnum.Add:
+					value = addIconPath + ", " + dirBackIconIndex;
+					openWindow(out addIconPath, out addIconIndex);
+					break;
+				case IconEditEnum.Unknown:
+				default:
+					return;
+
+			}
+
+			void openWindow(out string path, out int index) {
+				EditString.EditStringWindowDlg("IconPath (REG_SZ)", "编辑注册表原始字符串：", string.Empty, string.Empty, ref value, EditString.EditStringEnable.None);
+				value = value.Trim();
+
+				parseIconLocation(value, out path, out index);
+				return;
+			}
 		}
 	}
 }

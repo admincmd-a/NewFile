@@ -12,7 +12,7 @@ using System.Text;
 using System.Windows.Forms;
 
 namespace NewFile__ {
-	public partial class About : Form {
+	public partial class AboutWindow : Form {
 
 		const string PROGRAM_GITHUB = "https://github.com/admincmd-a/newfile";
 		const string PROGRAM_KILL_BUG = "https://github.com/admincmd-a/newfile/issues";
@@ -35,7 +35,7 @@ namespace NewFile__ {
 
 		#region 国际化
 		private static readonly ResourceManager StringResources =
-			new ResourceManager(typeof(About).Namespace + ".Resource", typeof(About).Assembly);
+			new ResourceManager(typeof(AboutWindow).Namespace + ".Resource", typeof(AboutWindow).Assembly);
 
 		private static string GetString(string name) {
 			string value = StringResources.GetString(name, CultureInfo.CurrentUICulture);
@@ -47,7 +47,7 @@ namespace NewFile__ {
 		}
 		#endregion
 
-		public About() {
+		public AboutWindow() {
 			InitializeComponent();
 
 			LastButton.Enabled = false;

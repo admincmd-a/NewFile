@@ -1396,7 +1396,7 @@ please check the box below and click Uninstall.</value>
     <value>$this</value>
   </data>
   <data name="&gt;&gt;TabControl.ZOrder" xml:space="preserve">
-    <value>5</value>
+    <value>6</value>
   </data>
   <data name="cancelButton.Location" type="System.Drawing.Point, System.Drawing">
     <value>713, 415</value>
@@ -1420,7 +1420,7 @@ please check the box below and click Uninstall.</value>
     <value>$this</value>
   </data>
   <data name="&gt;&gt;cancelButton.ZOrder" xml:space="preserve">
-    <value>4</value>
+    <value>5</value>
   </data>
   <data name="applyButton.Location" type="System.Drawing.Point, System.Drawing">
     <value>632, 415</value>
@@ -1444,7 +1444,7 @@ please check the box below and click Uninstall.</value>
     <value>$this</value>
   </data>
   <data name="&gt;&gt;applyButton.ZOrder" xml:space="preserve">
-    <value>3</value>
+    <value>4</value>
   </data>
   <data name="okButton.Location" type="System.Drawing.Point, System.Drawing">
     <value>551, 415</value>
@@ -1468,7 +1468,7 @@ please check the box below and click Uninstall.</value>
     <value>$this</value>
   </data>
   <data name="&gt;&gt;okButton.ZOrder" xml:space="preserve">
-    <value>2</value>
+    <value>3</value>
   </data>
   <data name="aboutButton.Location" type="System.Drawing.Point, System.Drawing">
     <value>12, 415</value>
@@ -1492,7 +1492,7 @@ please check the box below and click Uninstall.</value>
     <value>$this</value>
   </data>
   <data name="&gt;&gt;aboutButton.ZOrder" xml:space="preserve">
-    <value>1</value>
+    <value>2</value>
   </data>
   <data name="helpButton.Location" type="System.Drawing.Point, System.Drawing">
     <value>93, 415</value>
@@ -1516,7 +1516,25 @@ please check the box below and click Uninstall.</value>
     <value>$this</value>
   </data>
   <data name="&gt;&gt;helpButton.ZOrder" xml:space="preserve">
-    <value>0</value>
+    <value>1</value>
+  </data>
+  <metadata name="EditStringMenuStrip.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>17, 17</value>
+  </metadata>
+  <data name="editStringToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
+    <value>145, 22</value>
+  </data>
+  <data name="editStringToolStripMenuItem.Text" xml:space="preserve">
+    <value>&amp;Edit String...</value>
+  </data>
+  <data name="EditStringMenuStrip.Size" type="System.Drawing.Size, System.Drawing">
+    <value>146, 26</value>
+  </data>
+  <data name="&gt;&gt;EditStringMenuStrip.Name" xml:space="preserve">
+    <value>EditStringMenuStrip</value>
+  </data>
+  <data name="&gt;&gt;EditStringMenuStrip.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ContextMenuStrip, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <metadata name="$this.Localizable" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
@@ -1529,6 +1547,12 @@ please check the box below and click Uninstall.</value>
   </data>
   <data name="$this.Text" xml:space="preserve">
     <value>NewFile++ Config</value>
+  </data>
+  <data name="&gt;&gt;editStringToolStripMenuItem.Name" xml:space="preserve">
+    <value>editStringToolStripMenuItem</value>
+  </data>
+  <data name="&gt;&gt;editStringToolStripMenuItem.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;$this.Name" xml:space="preserve">
     <value>configWindow</value>
