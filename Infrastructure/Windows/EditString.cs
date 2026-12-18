@@ -70,6 +70,9 @@ namespace NewFile__.Infrastructure.Windows {
 		) {
 			InitializeComponent();
 
+			SSubWindowWidthValue();
+			SSubWindowResize();
+
 			OkButton.DialogResult = DialogResult.OK;
 			cancelButton.DialogResult = DialogResult.Cancel;
 
@@ -100,10 +103,7 @@ namespace NewFile__.Infrastructure.Windows {
 					break;
 			}
 
-			// 计算现行下各个控件的参数，方便修改大小时使用
-			textBoxRight = (this.Width - textBox.Width) / 2;
-			cancelButtonRight = this.Width - (cancelButton.Width + cancelButton.Left);
-			okButton_cancelButtonSpac = cancelButton.Left - (OkButton.Left + OkButton.Width);
+			
 
 		}
 
@@ -112,7 +112,7 @@ namespace NewFile__.Infrastructure.Windows {
 			// ↑ 避雷这种写法，可能会发生 MAX_宽度 = 高度 的奇葩现象，预期应是文档说的 =0 不限制宽度，F***，害我苦查半天 2026-12-15 22:57:03 
 
 			int h = this.Height;
-			this.MinimumSize = new Size(50, h);
+			this.MinimumSize = new Size((defButton.Visible ? (defButton.Left + defButton.Width + okButton_cancelButtonSpac) : cancelButtonRight)  + OkButton.Width + okButton_cancelButtonSpac + cancelButton.Width + cancelButtonRight, h);
 			//this.MaximumSize = new Size(int.MaxValue, h);
 			this.MaximumSize = new Size(SystemInformation.MaxWindowTrackSize.Width, h);
 			//                          ↑ ----------------------------------------
@@ -183,7 +183,7 @@ namespace NewFile__.Infrastructure.Windows {
 		/// <param name="value">值</param>
 		/// <returns>运行结果状态，参见<seealso cref="EditStringResult"/></returns>
 		public static EditStringResult EditStringWindowDlg(string title, string context, ref string value) {
-			return EditStringWindowDlg(title, context, string.Empty, string.Empty, ref value, EditStringEnable.OnlyRead);
+			return EditStringWindowDlg(title, context, string.Empty, string.Empty, ref value, EditStringEnable.None);
 		}
 
 		private void InitializeComponent() {
@@ -227,18 +227,19 @@ namespace NewFile__.Infrastructure.Windows {
 			// 
 			// OnlyReadCheckBox
 			// 
+			resources.ApplyResources(OnlyReadCheckBox, "OnlyReadCheckBox");
 			OnlyReadCheckBox.Checked = true;
 			OnlyReadCheckBox.CheckState = CheckState.Checked;
-			resources.ApplyResources(OnlyReadCheckBox, "OnlyReadCheckBox");
 			OnlyReadCheckBox.Name = "OnlyReadCheckBox";
+			OnlyReadCheckBox.TabStop = false;
 			OnlyReadCheckBox.UseVisualStyleBackColor = true;
 			OnlyReadCheckBox.CheckedChanged += OnlyReadCheckBox_CheckedChanged;
 			// 
 			// EditString
 			// 
 			AcceptButton = OkButton;
-			CancelButton = cancelButton;
 			resources.ApplyResources(this, "$this");
+			CancelButton = cancelButton;
 			Controls.Add(OnlyReadCheckBox);
 			Controls.Add(defButton);
 			Controls.Add(OkButton);
@@ -252,6 +253,7 @@ namespace NewFile__.Infrastructure.Windows {
 			ShowIcon = false;
 			ShowInTaskbar = false;
 			Load += EditString_Load;
+			DpiChanged += EditString_DpiChanged;
 			Resize += EditString_Resize;
 			ResumeLayout(false);
 			PerformLayout();
@@ -265,20 +267,38 @@ namespace NewFile__.Infrastructure.Windows {
 		private Button defButton;
 		private CheckBox OnlyReadCheckBox;
 
-		private void defButton_Click(object sender, EventArgs e) {
-
-		}
-
 		private void defButton_Click_1(object sender, EventArgs e) {
 			textBox.Text = this.DefValue;
 		}
 
 		private void OnlyReadCheckBox_CheckedChanged(object sender, EventArgs e) {
+			OnlyReadCheckBox.AutoCheck = false;
 			OnlyReadCheckBox.Checked = true;
 		}
 
 		private void EditString_Resize(object sender, EventArgs e) {
-			textBox.Width = this.Width - 2 * textBoxRight;
+			SSubWindowResize();
+		}
+
+		private void EditString_DpiChanged(object sender, DpiChangedEventArgs e) {
+			SSubWindowWidthValue();
+		}
+
+		/// <summary>
+		/// 初始化窗口大小变化时的量
+		/// </summary>
+		private void SSubWindowWidthValue() {
+			// 计算现行下各个控件的参数，方便修改大小时使用
+			textBoxRight = this.Width - (textBox.Left + textBox.Width);
+			cancelButtonRight = this.Width - (cancelButton.Width + cancelButton.Left);
+			okButton_cancelButtonSpac = cancelButton.Left - (OkButton.Left + OkButton.Width);
+		}
+
+		/// <summary>
+		/// 窗口大小变化重设控件位置和大小
+		/// </summary>
+		private void SSubWindowResize() {
+			textBox.Width = this.Width - textBox.Left - textBoxRight;
 			//                           ↑ 此处是为了抵消文本框的左边距
 
 			cancelButton.Left = this.Width - cancelButtonRight - cancelButton.Width;
@@ -287,6 +307,7 @@ namespace NewFile__.Infrastructure.Windows {
 			contextLabel.Width = this.Width - 2 * textBoxRight; // 复用一下，反正也是按这个量对齐的
 			OnlyReadCheckBox.Width = OkButton.Left - 2 * textBoxRight;
 		}
+
 		//private
 	}
 }
